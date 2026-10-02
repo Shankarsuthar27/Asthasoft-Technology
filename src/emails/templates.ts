@@ -273,14 +273,14 @@ export function renderCustomerAutoReplyHtml(data: ScopingSessionLead): string {
   const pillarsHtml = serviceInfo.architecturePillars.map(escapeHtml).join(' · ');
 
   const ndaSection = data.requestNDA
-    ? `  • Formal NDA Status: Requested & Logged\n    Prior to scheduling technical architecture reviews or sharing technical schemas, our legal team will provide a countersigned Mutual NDA to safeguard your proprietary intellectual property.`
-    : `  • Bilateral Confidentiality:\n    All project specifications and ideas shared with AsthaSoft are treated with strict professional confidentiality under our standard bilateral policy.`;
+    ? `  • <strong>Formal NDA Status:</strong> Requested &amp; Logged\n    Prior to scheduling technical architecture reviews or sharing technical schemas, our legal team will provide a countersigned Mutual NDA to safeguard your proprietary intellectual property.`
+    : `  • <strong>Bilateral Confidentiality:</strong>\n    All project specifications and ideas shared with AsthaSoft are treated with strict professional confidentiality under our standard bilateral policy.`;
 
-  let specsHtml = `  • Service Requested : ${safeService}\n  • Contact Number    : <a href="tel:${safePhoneClean}" style="color: #2563eb; text-decoration: underline;">${safePhone}</a>\n`;
-  if (data.budget) specsHtml += `  • Estimated Budget  : ${escapeHtml(data.budget)}\n`;
-  if (data.timeline) specsHtml += `  • Delivery Target   : ${escapeHtml(data.timeline)}\n`;
-  if (data.preferredTime) specsHtml += `  • Preferred Time    : ${escapeHtml(data.preferredTime)}\n`;
-  specsHtml += `  • Project Brief     :\n    ${safeDescription}`;
+  let specsHtml = `  • <strong>Service Requested :</strong> ${safeService}\n  • <strong>Contact Number    :</strong> <a href="tel:${safePhoneClean}" style="color: #2563eb; text-decoration: underline;">${safePhone}</a>\n`;
+  if (data.budget) specsHtml += `  • <strong>Estimated Budget  :</strong> ${escapeHtml(data.budget)}\n`;
+  if (data.timeline) specsHtml += `  • <strong>Delivery Target   :</strong> ${escapeHtml(data.timeline)}\n`;
+  if (data.preferredTime) specsHtml += `  • <strong>Preferred Time    :</strong> ${escapeHtml(data.preferredTime)}\n`;
+  specsHtml += `  • <strong>Project Brief     :</strong>\n    ${safeDescription}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -290,53 +290,53 @@ export function renderCustomerAutoReplyHtml(data: ScopingSessionLead): string {
   <title>Your Scoping Request Has Been Received - AsthaSoft</title>
 </head>
 <body style="margin: 0; padding: 24px 20px; background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #111827;">
-  <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #111827; white-space: pre-wrap; word-break: break-word;">ASTHASOFT TECHNOLOGIES | SCOPING CONFIRMATION
+  <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #111827; white-space: pre-wrap; word-break: break-word;"><strong>ASTHASOFT TECHNOLOGIES | SCOPING CONFIRMATION</strong>
 Enterprise Software &amp; Cloud Engineering
 
-Ticket ID : #${ticketId}
-Status    : Received · Solution Architect Assigned
+<strong>Ticket ID :</strong> #${ticketId}
+<strong>Status    :</strong> Received · Solution Architect Assigned
 
-Dear ${safeName},
+<strong>Dear ${safeName},</strong>
 
 Thank you for contacting AsthaSoft Technologies. We have received your project details regarding ${safeTitle}.
 
-RESPONSE COMMITMENT:
+<strong>RESPONSE COMMITMENT:</strong>
 A Senior Solution Architect is currently reviewing your project requirements and will connect with you within 24 hours with technical insights and recommended architecture.
 
-SERVICE SPECIFICATIONS &amp; ENGINEERING CAPABILITIES
-Service: ${safeTitle}
+<strong>SERVICE SPECIFICATIONS &amp; ENGINEERING CAPABILITIES</strong>
+<strong>Service:</strong> ${safeTitle}
 "${safeHeadline}"
 
-OVERVIEW:
+<strong>OVERVIEW:</strong>
 ${safeOverview}
 
-KEY DELIVERABLES &amp; ENGINEERING SCOPE:
+<strong>KEY DELIVERABLES &amp; ENGINEERING SCOPE:</strong>
 ${deliverablesHtml}
 
-TECHNOLOGY &amp; TIMELINE:
-  • Tech Stack  : ${techStackHtml}
-  • Timeline    : ${safeTimeline}
-  • Methodology : Agile 2-Week Sprints · Continuous Staging Deployments · Daily Standup Visibility
-  • Guarantees  : ${pillarsHtml}
+<strong>TECHNOLOGY &amp; TIMELINE:</strong>
+  • <strong>Tech Stack  :</strong> ${techStackHtml}
+  • <strong>Timeline    :</strong> ${safeTimeline}
+  • <strong>Methodology :</strong> Agile 2-Week Sprints · Continuous Staging Deployments · Daily Standup Visibility
+  • <strong>Guarantees  :</strong> ${pillarsHtml}
 
-CONFIDENTIALITY &amp; NDA:
+<strong>CONFIDENTIALITY &amp; NDA:</strong>
 ${ndaSection}
 
-SUMMARY OF SUBMITTED SCOPE
+<strong>SUMMARY OF SUBMITTED SCOPE</strong>
 ${specsHtml}
 
-WHAT HAPPENS NEXT:
-  1. Scope Review    : A dedicated Solution Architect reviews your specifications within 24 hours.
-  2. Discovery Call  : We align on technical architecture, sprint breakdown, and security requirements.
-  3. Formal Proposal : You receive an architecture document, sprint plan, and transparent milestone quote.
+<strong>WHAT HAPPENS NEXT:</strong>
+  1. <strong>Scope Review    :</strong> A dedicated Solution Architect reviews your specifications within 24 hours.
+  2. <strong>Discovery Call  :</strong> We align on technical architecture, sprint breakdown, and security requirements.
+  3. <strong>Formal Proposal :</strong> You receive an architecture document, sprint plan, and transparent milestone quote.
 
 Have existing architecture diagrams, wireframes, or RFP documents to share?
 Simply reply directly to this email and our technical team will review them ahead of our call.
 
-Strategic Consulting &amp; Engineering Team
+<strong>Strategic Consulting &amp; Engineering Team</strong>
 AsthaSoft Technologies · Enterprise Solutions
-Email : <a href="mailto:sales@asthasoftindia.com" style="color: #2563eb; text-decoration: underline;">sales@asthasoftindia.com</a>
-Web   : <a href="https://asthasoftindia.com" style="color: #2563eb; text-decoration: underline;">https://asthasoftindia.com</a>
+<strong>Email :</strong> <a href="mailto:sales@asthasoftindia.com" style="color: #2563eb; text-decoration: underline;">sales@asthasoftindia.com</a>
+<strong>Web   :</strong> <a href="https://asthasoftindia.com" style="color: #2563eb; text-decoration: underline;">https://asthasoftindia.com</a>
 
 © ${new Date().getFullYear()} AsthaSoft Technologies. All rights reserved.
 ISO-Aligned Architecture · Strict NDA Security · Guaranteed 100% IP Transfer</div>
@@ -363,62 +363,62 @@ export function renderCustomerAutoReplyPlainText(data: ScopingSessionLead): stri
   const pillarsText = serviceInfo.architecturePillars.join(' · ');
 
   const ndaSection = data.requestNDA
-    ? `  • Formal NDA Status: Requested & Logged\n    Prior to scheduling technical architecture reviews or sharing technical schemas, our legal team will provide a countersigned Mutual NDA to safeguard your proprietary intellectual property.`
-    : `  • Bilateral Confidentiality:\n    All project specifications and ideas shared with AsthaSoft are treated with strict professional confidentiality under our standard bilateral policy.`;
+    ? `  • **Formal NDA Status:** Requested & Logged\n    Prior to scheduling technical architecture reviews or sharing technical schemas, our legal team will provide a countersigned Mutual NDA to safeguard your proprietary intellectual property.`
+    : `  • **Bilateral Confidentiality:**\n    All project specifications and ideas shared with AsthaSoft are treated with strict professional confidentiality under our standard bilateral policy.`;
 
-  let specsText = `  • Service Requested : ${service}\n  • Contact Number    : ${phone}\n`;
-  if (data.budget) specsText += `  • Estimated Budget  : ${data.budget}\n`;
-  if (data.timeline) specsText += `  • Delivery Target   : ${data.timeline}\n`;
-  if (data.preferredTime) specsText += `  • Preferred Time    : ${data.preferredTime}\n`;
-  specsText += `  • Project Brief     :\n    ${description}`;
+  let specsText = `  • **Service Requested :** ${service}\n  • **Contact Number    :** ${phone}\n`;
+  if (data.budget) specsText += `  • **Estimated Budget  :** ${data.budget}\n`;
+  if (data.timeline) specsText += `  • **Delivery Target   :** ${data.timeline}\n`;
+  if (data.preferredTime) specsText += `  • **Preferred Time    :** ${data.preferredTime}\n`;
+  specsText += `  • **Project Brief     :**\n    ${description}`;
 
-  return `ASTHASOFT TECHNOLOGIES | SCOPING CONFIRMATION
+  return `**ASTHASOFT TECHNOLOGIES | SCOPING CONFIRMATION**
 Enterprise Software & Cloud Engineering
 
-Ticket ID : #${ticketId}
-Status    : Received · Solution Architect Assigned
+**Ticket ID :** #${ticketId}
+**Status    :** Received · Solution Architect Assigned
 
-Dear ${name},
+**Dear ${name},**
 
 Thank you for contacting AsthaSoft Technologies. We have received your project details regarding ${serviceInfo.title}.
 
-RESPONSE COMMITMENT:
+**RESPONSE COMMITMENT:**
 A Senior Solution Architect is currently reviewing your project requirements and will connect with you within 24 hours with technical insights and recommended architecture.
 
-SERVICE SPECIFICATIONS & ENGINEERING CAPABILITIES
-Service: ${serviceInfo.title}
+**SERVICE SPECIFICATIONS & ENGINEERING CAPABILITIES**
+**Service:** ${serviceInfo.title}
 "${serviceInfo.headline}"
 
-OVERVIEW:
+**OVERVIEW:**
 ${serviceInfo.overview}
 
-KEY DELIVERABLES & ENGINEERING SCOPE:
+**KEY DELIVERABLES & ENGINEERING SCOPE:**
 ${deliverablesText}
 
-TECHNOLOGY & TIMELINE:
-  • Tech Stack  : ${techStackText}
-  • Timeline    : ${serviceInfo.timeline}
-  • Methodology : Agile 2-Week Sprints · Continuous Staging Deployments · Daily Standup Visibility
-  • Guarantees  : ${pillarsText}
+**TECHNOLOGY & TIMELINE:**
+  • **Tech Stack  :** ${techStackText}
+  • **Timeline    :** ${serviceInfo.timeline}
+  • **Methodology :** Agile 2-Week Sprints · Continuous Staging Deployments · Daily Standup Visibility
+  • **Guarantees  :** ${pillarsText}
 
-CONFIDENTIALITY & NDA:
+**CONFIDENTIALITY & NDA:**
 ${ndaSection}
 
-SUMMARY OF SUBMITTED SCOPE
+**SUMMARY OF SUBMITTED SCOPE**
 ${specsText}
 
-WHAT HAPPENS NEXT:
-  1. Scope Review    : A dedicated Solution Architect reviews your specifications within 24 hours.
-  2. Discovery Call  : We align on technical architecture, sprint breakdown, and security requirements.
-  3. Formal Proposal : You receive an architecture document, sprint plan, and transparent milestone quote.
+**WHAT HAPPENS NEXT:**
+  1. **Scope Review    :** A dedicated Solution Architect reviews your specifications within 24 hours.
+  2. **Discovery Call  :** We align on technical architecture, sprint breakdown, and security requirements.
+  3. **Formal Proposal :** You receive an architecture document, sprint plan, and transparent milestone quote.
 
 Have existing architecture diagrams, wireframes, or RFP documents to share?
 Simply reply directly to this email and our technical team will review them ahead of our call.
 
-Strategic Consulting & Engineering Team
+**Strategic Consulting & Engineering Team**
 AsthaSoft Technologies · Enterprise Solutions
-Email : sales@asthasoftindia.com
-Web   : https://asthasoftindia.com
+**Email :** sales@asthasoftindia.com
+**Web   :** https://asthasoftindia.com
 
 © ${new Date().getFullYear()} AsthaSoft Technologies. All rights reserved.
 ISO-Aligned Architecture · Strict NDA Security · Guaranteed 100% IP Transfer

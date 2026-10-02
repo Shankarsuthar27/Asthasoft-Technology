@@ -418,75 +418,77 @@ $pillarsPlain = implode(' · ', $serviceInfo['architecturePillars']);
 $pillarsHtml = htmlspecialchars(implode(' · ', $serviceInfo['architecturePillars']), ENT_QUOTES, 'UTF-8');
 
 $ndaTextPlain = $requestNDA
-    ? "  • Formal NDA Status: Requested & Logged\n    Prior to scheduling technical architecture reviews or sharing technical schemas, our legal team will provide a countersigned Mutual NDA to safeguard your proprietary intellectual property."
-    : "  • Bilateral Confidentiality:\n    All project specifications and ideas shared with AsthaSoft are treated with strict professional confidentiality under our standard bilateral policy.";
+    ? "  • **Formal NDA Status:** Requested & Logged\n    Prior to scheduling technical architecture reviews or sharing technical schemas, our legal team will provide a countersigned Mutual NDA to safeguard your proprietary intellectual property."
+    : "  • **Bilateral Confidentiality:**\n    All project specifications and ideas shared with AsthaSoft are treated with strict professional confidentiality under our standard bilateral policy.";
 
-$ndaTextHtml = $ndaTextPlain;
+$ndaTextHtml = $requestNDA
+    ? "  • <strong>Formal NDA Status:</strong> Requested &amp; Logged\n    Prior to scheduling technical architecture reviews or sharing technical schemas, our legal team will provide a countersigned Mutual NDA to safeguard your proprietary intellectual property."
+    : "  • <strong>Bilateral Confidentiality:</strong>\n    All project specifications and ideas shared with AsthaSoft are treated with strict professional confidentiality under our standard bilateral policy.";
 
-$specsPlain = "  • Service Requested : {$serviceRequired}\n  • Contact Number    : {$contactNumber}\n";
-if ($budget) $specsPlain .= "  • Estimated Budget  : {$budget}\n";
-if ($timeline) $specsPlain .= "  • Delivery Target   : {$timeline}\n";
-if ($preferredTime) $specsPlain .= "  • Preferred Time    : {$preferredTime}\n";
-$specsPlain .= "  • Project Brief     :\n    {$projectDescription}";
+$specsPlain = "  • **Service Requested :** {$serviceRequired}\n  • **Contact Number    :** {$contactNumber}\n";
+if ($budget) $specsPlain .= "  • **Estimated Budget  :** {$budget}\n";
+if ($timeline) $specsPlain .= "  • **Delivery Target   :** {$timeline}\n";
+if ($preferredTime) $specsPlain .= "  • **Preferred Time    :** {$preferredTime}\n";
+$specsPlain .= "  • **Project Brief     :**\n    {$projectDescription}";
 
-$specsHtml = "  • Service Requested : {$safeService}\n  • Contact Number    : <a href='tel:{$safePhoneClean}' style='color: #2563eb; text-decoration: underline;'>{$safePhone}</a>\n";
-if ($budget) $specsHtml .= "  • Estimated Budget  : " . htmlspecialchars($budget, ENT_QUOTES, 'UTF-8') . "\n";
-if ($timeline) $specsHtml .= "  • Delivery Target   : " . htmlspecialchars($timeline, ENT_QUOTES, 'UTF-8') . "\n";
-if ($preferredTime) $specsHtml .= "  • Preferred Time    : " . htmlspecialchars($preferredTime, ENT_QUOTES, 'UTF-8') . "\n";
-$specsHtml .= "  • Project Brief     :\n    {$safeDescription}";
+$specsHtml = "  • <strong>Service Requested :</strong> {$safeService}\n  • <strong>Contact Number    :</strong> <a href='tel:{$safePhoneClean}' style='color: #2563eb; text-decoration: underline;'>{$safePhone}</a>\n";
+if ($budget) $specsHtml .= "  • <strong>Estimated Budget  :</strong> " . htmlspecialchars($budget, ENT_QUOTES, 'UTF-8') . "\n";
+if ($timeline) $specsHtml .= "  • <strong>Delivery Target   :</strong> " . htmlspecialchars($timeline, ENT_QUOTES, 'UTF-8') . "\n";
+if ($preferredTime) $specsHtml .= "  • <strong>Preferred Time    :</strong> " . htmlspecialchars($preferredTime, ENT_QUOTES, 'UTF-8') . "\n";
+$specsHtml .= "  • <strong>Project Brief     :</strong>\n    {$safeDescription}";
 
 $safeServiceTitle = htmlspecialchars($serviceInfo['title'], ENT_QUOTES, 'UTF-8');
 $safeHeadline = htmlspecialchars($serviceInfo['headline'], ENT_QUOTES, 'UTF-8');
 $safeOverview = htmlspecialchars($serviceInfo['overview'], ENT_QUOTES, 'UTF-8');
 $safeTimeline = htmlspecialchars($serviceInfo['timeline'], ENT_QUOTES, 'UTF-8');
 
-$customerPlainText = "ASTHASOFT TECHNOLOGIES | SCOPING CONFIRMATION
+$customerPlainText = "**ASTHASOFT TECHNOLOGIES | SCOPING CONFIRMATION**
 Enterprise Software & Cloud Engineering
 
-Ticket ID : #{$ticketId}
-Status    : Received · Solution Architect Assigned
+**Ticket ID :** #{$ticketId}
+**Status    :** Received · Solution Architect Assigned
 
-Dear {$name},
+**Dear {$name},**
 
 Thank you for contacting AsthaSoft Technologies. We have received your project details regarding {$serviceInfo['title']}.
 
-RESPONSE COMMITMENT:
+**RESPONSE COMMITMENT:**
 A Senior Solution Architect is currently reviewing your project requirements and will connect with you within 24 hours with technical insights and recommended architecture.
 
-SERVICE SPECIFICATIONS & ENGINEERING CAPABILITIES
-Service: {$serviceInfo['title']}
+**SERVICE SPECIFICATIONS & ENGINEERING CAPABILITIES**
+**Service:** {$serviceInfo['title']}
 \"{$serviceInfo['headline']}\"
 
-OVERVIEW:
+**OVERVIEW:**
 {$serviceInfo['overview']}
 
-KEY DELIVERABLES & ENGINEERING SCOPE:
+**KEY DELIVERABLES & ENGINEERING SCOPE:**
 {$deliverablesPlain}
 
-TECHNOLOGY & TIMELINE:
-  • Tech Stack  : {$techStackPlain}
-  • Timeline    : {$serviceInfo['timeline']}
-  • Methodology : Agile 2-Week Sprints · Continuous Staging Deployments · Daily Standup Visibility
-  • Guarantees  : {$pillarsPlain}
+**TECHNOLOGY & TIMELINE:**
+  • **Tech Stack  :** {$techStackPlain}
+  • **Timeline    :** {$serviceInfo['timeline']}
+  • **Methodology :** Agile 2-Week Sprints · Continuous Staging Deployments · Daily Standup Visibility
+  • **Guarantees  :** {$pillarsPlain}
 
-CONFIDENTIALITY & NDA:
+**CONFIDENTIALITY & NDA:**
 {$ndaTextPlain}
 
-SUMMARY OF SUBMITTED SCOPE
+**SUMMARY OF SUBMITTED SCOPE**
 {$specsPlain}
 
-WHAT HAPPENS NEXT:
-  1. Scope Review    : A dedicated Solution Architect reviews your specifications within 24 hours.
-  2. Discovery Call  : We align on technical architecture, sprint breakdown, and security requirements.
-  3. Formal Proposal : You receive an architecture document, sprint plan, and transparent milestone quote.
+**WHAT HAPPENS NEXT:**
+  1. **Scope Review    :** A dedicated Solution Architect reviews your specifications within 24 hours.
+  2. **Discovery Call  :** We align on technical architecture, sprint breakdown, and security requirements.
+  3. **Formal Proposal :** You receive an architecture document, sprint plan, and transparent milestone quote.
 
 Have existing architecture diagrams, wireframes, or RFP documents to share?
 Simply reply directly to this email and our technical team will review them ahead of our call.
 
-Strategic Consulting & Engineering Team
+**Strategic Consulting & Engineering Team**
 AsthaSoft Technologies · Enterprise Solutions
-Email : sales@asthasoftindia.com
-Web   : https://asthasoftindia.com
+**Email :** sales@asthasoftindia.com
+**Web   :** https://asthasoftindia.com
 
 © " . date('Y') . " AsthaSoft Technologies. All rights reserved.
 ISO-Aligned Architecture · Strict NDA Security · Guaranteed 100% IP Transfer
@@ -500,53 +502,53 @@ $customerEmailHtml = "<!DOCTYPE html>
   <title>Your Scoping Request Has Been Received - AsthaSoft</title>
 </head>
 <body style='margin: 0; padding: 24px 20px; background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #111827;'>
-  <div style='font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #111827; white-space: pre-wrap; word-break: break-word;'>ASTHASOFT TECHNOLOGIES | SCOPING CONFIRMATION
+  <div style='font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #111827; white-space: pre-wrap; word-break: break-word;'><strong>ASTHASOFT TECHNOLOGIES | SCOPING CONFIRMATION</strong>
 Enterprise Software &amp; Cloud Engineering
 
-Ticket ID : #{$safeTicketId}
-Status    : Received · Solution Architect Assigned
+<strong>Ticket ID :</strong> #{$safeTicketId}
+<strong>Status    :</strong> Received · Solution Architect Assigned
 
-Dear {$safeName},
+<strong>Dear {$safeName},</strong>
 
 Thank you for contacting AsthaSoft Technologies. We have received your project details regarding {$safeServiceTitle}.
 
-RESPONSE COMMITMENT:
+<strong>RESPONSE COMMITMENT:</strong>
 A Senior Solution Architect is currently reviewing your project requirements and will connect with you within 24 hours with technical insights and recommended architecture.
 
-SERVICE SPECIFICATIONS &amp; ENGINEERING CAPABILITIES
-Service: {$safeServiceTitle}
+<strong>SERVICE SPECIFICATIONS &amp; ENGINEERING CAPABILITIES</strong>
+<strong>Service:</strong> {$safeServiceTitle}
 \"{$safeHeadline}\"
 
-OVERVIEW:
+<strong>OVERVIEW:</strong>
 {$safeOverview}
 
-KEY DELIVERABLES &amp; ENGINEERING SCOPE:
+<strong>KEY DELIVERABLES &amp; ENGINEERING SCOPE:</strong>
 {$deliverablesHtml}
 
-TECHNOLOGY &amp; TIMELINE:
-  • Tech Stack  : {$techStackHtml}
-  • Timeline    : {$safeTimeline}
-  • Methodology : Agile 2-Week Sprints · Continuous Staging Deployments · Daily Standup Visibility
-  • Guarantees  : {$pillarsHtml}
+<strong>TECHNOLOGY &amp; TIMELINE:</strong>
+  • <strong>Tech Stack  :</strong> {$techStackHtml}
+  • <strong>Timeline    :</strong> {$safeTimeline}
+  • <strong>Methodology :</strong> Agile 2-Week Sprints · Continuous Staging Deployments · Daily Standup Visibility
+  • <strong>Guarantees  :</strong> {$pillarsHtml}
 
-CONFIDENTIALITY &amp; NDA:
+<strong>CONFIDENTIALITY &amp; NDA:</strong>
 {$ndaTextHtml}
 
-SUMMARY OF SUBMITTED SCOPE
+<strong>SUMMARY OF SUBMITTED SCOPE</strong>
 {$specsHtml}
 
-WHAT HAPPENS NEXT:
-  1. Scope Review    : A dedicated Solution Architect reviews your specifications within 24 hours.
-  2. Discovery Call  : We align on technical architecture, sprint breakdown, and security requirements.
-  3. Formal Proposal : You receive an architecture document, sprint plan, and transparent milestone quote.
+<strong>WHAT HAPPENS NEXT:</strong>
+  1. <strong>Scope Review    :</strong> A dedicated Solution Architect reviews your specifications within 24 hours.
+  2. <strong>Discovery Call  :</strong> We align on technical architecture, sprint breakdown, and security requirements.
+  3. <strong>Formal Proposal :</strong> You receive an architecture document, sprint plan, and transparent milestone quote.
 
 Have existing architecture diagrams, wireframes, or RFP documents to share?
 Simply reply directly to this email and our technical team will review them ahead of our call.
 
-Strategic Consulting &amp; Engineering Team
+<strong>Strategic Consulting &amp; Engineering Team</strong>
 AsthaSoft Technologies · Enterprise Solutions
-Email : <a href='mailto:sales@asthasoftindia.com' style='color: #2563eb; text-decoration: underline;'>sales@asthasoftindia.com</a>
-Web   : <a href='https://asthasoftindia.com' style='color: #2563eb; text-decoration: underline;'>https://asthasoftindia.com</a>
+<strong>Email :</strong> <a href='mailto:sales@asthasoftindia.com' style='color: #2563eb; text-decoration: underline;'>sales@asthasoftindia.com</a>
+<strong>Web   :</strong> <a href='https://asthasoftindia.com' style='color: #2563eb; text-decoration: underline;'>https://asthasoftindia.com</a>
 
 © " . date('Y') . " AsthaSoft Technologies. All rights reserved.
 ISO-Aligned Architecture · Strict NDA Security · Guaranteed 100% IP Transfer</div>
