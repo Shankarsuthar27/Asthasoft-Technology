@@ -231,6 +231,20 @@ export const SOLUTIONS_COLUMNS: NavColumn[] = [
         href: "#sol-travel",
       },
       {
+        title: "Hotel PMS Software Development",
+        description: "Cloud hotel property management with reservations, channel management, housekeeping, and GST billing.",
+        href: "/hotel-pms-software-development",
+        badge: "New",
+        highlight: true,
+      },
+      {
+        title: "Car Rental Software Development",
+        description: "Self-drive booking, GPS fleet tracking, automated billing, and driver apps.",
+        href: "/car-rental-software-development",
+        badge: "New",
+        highlight: true,
+      },
+      {
         title: "White-Label Reseller Portals",
         description: "Multi-tenant B2B portals with custom branding, domains, and commission ledger.",
         href: "#sol-reseller",

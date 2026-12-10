@@ -93,6 +93,30 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScopingModal }) => {
               </li>
               <li>
                 <a
+                  href="/hotel-pms-software-development"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('/hotel-pms-software-development');
+                  }}
+                  className="hover:text-[#0066ff] transition-colors cursor-pointer"
+                >
+                  Hotel PMS Software Development
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/car-rental-software-development"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('/car-rental-software-development');
+                  }}
+                  className="hover:text-[#0066ff] transition-colors cursor-pointer"
+                >
+                  Car Rental Software Development
+                </a>
+              </li>
+              <li>
+                <a
                   href="#capabilities"
                   onClick={(e) => {
                     e.preventDefault();
@@ -176,7 +200,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScopingModal }) => {
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-brand-orange shrink-0 mt-0.5" />
                 <span className="leading-relaxed text-slate-300">
-                  Glitz cinema jalore, jalore, Rajasthan 343001
+                  Glitz Cinema, Jalore, Rajasthan 343001
                 </span>
               </div>
               <div className="pt-1 space-y-1.5">
@@ -234,7 +258,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScopingModal }) => {
         {/* Bottom copyright & socials */}
         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
-            © {new Date().getFullYear()} Asthasoft Technology PVT. LTD. All Rights Reserved.
+            © {new Date().getFullYear()} Asthasoft Technologies Pvt. Ltd. All Rights Reserved.
           </div>
 
           <div className="flex items-center gap-2 text-slate-400">

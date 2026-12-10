@@ -19,6 +19,8 @@ import {
   Palette,
   Monitor,
   Settings,
+  Hotel,
+  CarFront,
 } from 'lucide-react';
 import { WHO_WE_ARE_LINKS, SOLUTIONS_COLUMNS, INDUSTRIES_LINKS } from '../../data/navigationData';
 import { navigateTo } from '../../utils/navigation';
@@ -419,16 +421,18 @@ export const MainHeader: React.FC<MainHeaderProps> = ({
                             { name: 'Loan Management Software', icon: Building2 },
                             { name: 'Travel Booking Software', icon: Smartphone },
                             { name: 'White-label Platform', icon: Layers },
+                            { name: 'Hotel PMS Software', icon: Hotel, href: '/hotel-pms-software-development' },
+                            { name: 'Car Rental Software', icon: CarFront, href: '/car-rental-software-development' },
                           ].map((item) => {
                             const IconComp = item.icon;
                             return (
                               <a
                                 key={item.name}
-                                href="#capabilities"
+                                href={item.href ?? '#capabilities'}
                                 onClick={(e) => {
                                   e.preventDefault();
                                   setActiveMenu(null);
-                                  navigateTo('#capabilities');
+                                  navigateTo(item.href ?? '#capabilities');
                                 }}
                                 className="flex items-center gap-3 p-2 rounded-xl hover:bg-[#f4f8ff] group transition-colors cursor-pointer"
                               >

@@ -434,7 +434,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               {/* Map Footer Link */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 px-2">
                 <span className="text-xs text-slate-500 font-medium">
-                  Glitz cinema jalore, jalore, Rajasthan 343001
+                  Glitz Cinema, Jalore, Rajasthan 343001
                 </span>
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=Glitz+cinema+jalore+jalore+Rajasthan+343001"
@@ -485,7 +485,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         Office Address
                       </span>
                       <p className="text-xs sm:text-[13px] text-slate-800 leading-relaxed font-semibold">
-                        Glitz cinema jalore, jalore, Rajasthan 343001
+                        Glitz Cinema, Jalore, Rajasthan 343001
                       </p>
                     </div>
                   </div>

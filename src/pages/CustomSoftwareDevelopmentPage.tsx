@@ -125,15 +125,9 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               </div>
 
               {/* Main Headline */}
-              <div className="space-y-1">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900">
-                  AI-powered
-                </h2>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black tracking-tight text-slate-900 leading-[1.12]">
-                  <span className="text-[#0066ff]">Custom Software</span>{' '}
-                  <span className="text-[#0066ff]">Development</span> Company in INDIA
-                </h1>
-              </div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black tracking-tight text-slate-900 leading-[1.12]">
+                <span className="text-[#0066ff]">AI-Powered</span> Custom Software Development Services
+              </h1>
 
               {/* Description */}
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">

@@ -58,14 +58,9 @@ export const Hero: React.FC<HeroProps> = ({
             className="lg:col-span-6 xl:col-span-6 space-y-5 sm:space-y-6 text-left"
           >
             {/* Main Headline in Plus Jakarta Sans */}
-            <div>
-              <h1 className="hero-title-light text-white">
-                Custom Software
-              </h1>
-              <h2 className="hero-title-bold text-white">
-                Development Firm
-              </h2>
-            </div>
+            <h1 className="hero-title-bold text-white">
+              Custom Software &amp; Mobile App Development Company
+            </h1>
 
             {/* Paragraph Subtitle in Plus Jakarta Sans */}
             <p className="hero-description">

@@ -59,7 +59,7 @@ export const TopGlobalBar: React.FC = () => {
           <div className="hidden xl:flex flex-1 max-w-lg mx-4 overflow-hidden relative">
             <div className="marquee-track flex items-center gap-5 whitespace-nowrap text-[11px] font-medium text-slate-300">
               <span className="flex items-center gap-1 text-emerald-400">
-                <span>📍</span> Glitz cinema jalore, jalore , Rajasthan 343001
+                <span>📍</span> Glitz Cinema, Jalore, Rajasthan 343001
               </span>
               <span className="text-white/30">·</span>
               <span className="flex items-center gap-1 text-amber-400">
@@ -74,7 +74,7 @@ export const TopGlobalBar: React.FC = () => {
               <span className="text-white/30">·</span>
               {/* Duplicate track for seamless infinite marquee loop */}
               <span className="flex items-center gap-1 text-emerald-400">
-                <span>📍</span> Glitz cinema jalore, jalore , Rajasthan 343001
+                <span>📍</span> Glitz Cinema, Jalore, Rajasthan 343001
               </span>
               <span className="text-white/30">·</span>
               <span className="flex items-center gap-1 text-amber-400">
