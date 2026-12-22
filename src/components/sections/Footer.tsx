@@ -76,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScopingModal }) => {
                   }}
                   className="hover:text-[#0066ff] transition-colors cursor-pointer"
                 >
-                  Custom Software for Enterprises
+                  Custom Software Development Services
                 </a>
               </li>
               <li>
@@ -117,7 +117,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScopingModal }) => {
               </li>
               <li>
                 <a
-                  href="#capabilities"
+                  href="/#capabilities"
                   onClick={(e) => {
                     e.preventDefault();
                     navigateTo('#capabilities');
@@ -129,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScopingModal }) => {
               </li>
               <li>
                 <a
-                  href="#capabilities"
+                  href="/#capabilities"
                   onClick={(e) => {
                     e.preventDefault();
                     navigateTo('#capabilities');
@@ -141,7 +141,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScopingModal }) => {
               </li>
               <li>
                 <a
-                  href="#capabilities"
+                  href="/#capabilities"
                   onClick={(e) => {
                     e.preventDefault();
                     navigateTo('#capabilities');
@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScopingModal }) => {
               </li>
               <li>
                 <a
-                  href="#capabilities"
+                  href="/#capabilities"
                   onClick={(e) => {
                     e.preventDefault();
                     navigateTo('#capabilities');
@@ -262,19 +262,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScopingModal }) => {
           </div>
 
           <div className="flex items-center gap-2 text-slate-400">
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-[#0066ff] hover:text-white flex items-center justify-center transition-colors">
+            <a aria-label="LinkedIn" href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-[#0066ff] hover:text-white flex items-center justify-center transition-colors">
               <IconBrandLinkedin size={13} />
             </a>
-            <a href="https://x.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-white hover:text-black flex items-center justify-center transition-colors">
+            <a aria-label="X" href="https://x.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-white hover:text-black flex items-center justify-center transition-colors">
               <IconBrandX size={12} />
             </a>
-            <a href="https://www.instagram.com/asthasoft/?hl=en" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-[#ff5421] hover:text-white flex items-center justify-center transition-colors">
+            <a aria-label="Instagram" href="https://www.instagram.com/asthasoft/?hl=en" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-[#ff5421] hover:text-white flex items-center justify-center transition-colors">
               <IconBrandInstagram size={13} />
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-[#0066ff] hover:text-white flex items-center justify-center transition-colors">
+            <a aria-label="Facebook" href="https://facebook.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-[#0066ff] hover:text-white flex items-center justify-center transition-colors">
               <IconBrandFacebook size={13} />
             </a>
-            <a href="https://www.youtube.com/@asthasoft" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors">
+            <a aria-label="YouTube" href="https://www.youtube.com/@asthasoft" target="_blank" rel="noreferrer" className="w-6 h-6 rounded bg-white/10 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors">
               <IconBrandYoutube size={13} />
             </a>
           </div>

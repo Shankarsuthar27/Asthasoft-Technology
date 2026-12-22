@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://www.asthasoftindia.com/#service",
+  "name": "Asthasoft Technologies - Enterprise Software & FinTech Engineering",
+  "url": "https://www.asthasoftindia.com/",
+  "image": "https://www.asthasoftindia.com/logo.png",
+  "parentOrganization": {
+    "@id": "https://www.asthasoftindia.com/#organization"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Enterprise Engineering Services Catalog",
+    "itemListElement": [
+      {
+        "@type": "OfferCatalog",
+        "name": "Custom Software Development (Commercial & Enterprise)",
+        "itemListElement": [
+          {
+            "@type": "Service",
+            "name": "Custom Software Development Company for Enterprises",
+            "description": "Bespoke business software development services, custom SaaS application development, and legacy software modernization with dedicated engineering pods."
+          },
+          {
+            "@type": "Service",
+            "name": "Hire Dedicated Custom Software Development Team",
+            "description": "Staff augmentation and dedicated offshore engineering squads delivering cloud native and microservices architecture."
+          },
+          {
+            "@type": "Service",
+            "name": "Enterprise Workflow Automation Software Developers",
+            "description": "Autonomous workflow automation, custom API integration, and distributed system development."
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Mobile App Development",
+        "itemListElement": [
+          {
+            "@type": "Service",
+            "name": "Cross Platform Mobile App Development Company",
+            "description": "High-performance enterprise iOS and Android app development using React Native and Flutter."
+          },
+          {
+            "@type": "Service",
+            "name": "React Native App Development Company",
+            "description": "Cross-platform mobile apps built with React Native."
+          },
+          {
+            "@type": "Service",
+            "name": "MVP Mobile App Development for Startups",
+            "description": "Mobile prototypes and first releases for startups."
+          },
+          {
+            "@type": "Service",
+            "name": "Hire Offshore Mobile App Developers",
+            "description": "Vetted senior mobile engineers and B2B mobile app development teams for enterprise scale."
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Fintech Software Development",
+        "itemListElement": [
+          {
+            "@type": "Service",
+            "name": "FinTech App Development Company",
+            "description": "White label digital banking software development, turnkey neo banking solutions, and core banking system architecture."
+          },
+          {
+            "@type": "Service",
+            "name": "Custom Digital Wallet Application Development",
+            "description": "White label digital wallet app development, biometric authentication, multi-currency ledger, and instant settlements."
+          },
+          {
+            "@type": "Service",
+            "name": "Payment Gateway Integration",
+            "description": "Custom payment gateway integration services, open banking API development, and P2P lending software development."
+          },
+          {
+            "@type": "Service",
+            "name": "Crypto Wallet and Trading Platform Development",
+            "description": "Institutional-grade digital asset custody, decentralized protocol integration, and automated trading algorithms."
+          }
+        ]
+      }
+    ]
+  }
+}

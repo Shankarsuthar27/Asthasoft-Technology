@@ -20,11 +20,10 @@ import {
 } from 'lucide-react';
 
 import { TechLogo } from '../components/ui/TechLogo';
-import { navigateTo } from '../utils/navigation';
+import { customSoftwareFaqs } from '../data/customSoftwareFaqs';
 
 interface CustomSoftwareDevelopmentPageProps {
   onOpenScopingModal: (source?: string) => void;
-  onOpenCallModal: (context?: string) => void;
 }
 
 const TECH_STACK_CATEGORIES = [
@@ -113,7 +112,7 @@ const SERVICES = [
   {
     icon: Cloud,
     title: 'Cloud, AI and Ongoing Support',
-    users: 'Engineering and operations teams needing reliable hosting and post-launch care.',
+    users: 'Teams managing hosting, releases and support after launch.',
     features:
       'Containerized cloud setup, CI/CD pipelines, AI document/search helpers, and monitoring.',
     deliverables:
@@ -128,7 +127,7 @@ const INDUSTRY_SOLUTIONS = [
     title: 'Hospitality and Hotel Operations',
     pain: 'Disconnected front-desk spreadsheets, OTA overbookings, and manual GST invoicing.',
     workflow:
-      'Illustrative workflow: Reservation -> Room Allocation -> Housekeeping & Folio Billing -> Daily Audit Reporting.',
+      'Reservation → Room Allocation → Housekeeping & Folio Billing → Daily Audit Reporting.',
     roles: 'Front desk, housekeeping, night auditor, revenue manager, and property owner.',
     integrations: 'Channel managers, direct booking engine, payment gateway, and accounting export.',
     linkHref: '/hotel-pms-software-development',
@@ -139,22 +138,22 @@ const INDUSTRY_SOLUTIONS = [
     title: 'Fintech and Payment Workflows',
     pain: 'Manual payout reconciliation, missing exception alerts, and fragmented audit trails.',
     workflow:
-      'Illustrative workflow: Payment Initiation -> Status Webhook -> Ledger Reconciliation -> Exception Review & Audit Trail.',
+      'Payment Initiation → Status Webhook → Ledger Reconciliation → Exception Review & Audit Trail.',
     roles: 'Operations analysts, compliance reviewers, finance controllers, and merchant admins.',
     integrations: 'UPI/card gateways, bank settlement files, KYC verification APIs, and OTP alerts.',
     linkHref: '/our-work',
-    linkLabel: 'See shipped fintech & messaging systems',
+    linkLabel: 'Explore AsthaPay and AsthaSMS',
   },
   {
     icon: Factory,
     title: 'Manufacturing and Small Business Automation',
     pain: 'Delayed job-card tracking, stock mismatches across stores, and informal approvals.',
     workflow:
-      'Illustrative workflow: Sales Order -> Work Order & BOM Check -> Inventory Allocation -> QA Approval & Dispatch.',
+      'Sales Order → Work Order & BOM Check → Inventory Allocation → QA Approval & Dispatch.',
     roles: 'Plant supervisor, storekeeper, purchase officer, quality inspector, and management.',
     integrations: 'Barcode/QR scanners, tally/accounting exports, vendor portals, and fleet dispatch.',
-    linkHref: '/car-rental-software-development',
-    linkLabel: 'See fleet & operations ERP work',
+    linkHref: '#project-cost',
+    linkLabel: 'Compare the scope of a tool and a full ERP',
   },
 ];
 
@@ -178,6 +177,11 @@ const DECISION_TABLE_ROWS = [
     factor: 'Ownership',
     custom: 'Defined by contract IP and source-code handover terms',
     offTheShelf: 'Usually licensed access tied to vendor platform',
+  },
+  {
+    factor: 'Integrations',
+    custom: 'Build connectors for your systems and maintain them as APIs change',
+    offTheShelf: 'Check supported connectors, API limits and plan restrictions',
   },
   {
     factor: 'Ongoing cost',
@@ -204,55 +208,17 @@ const COST_SCOPE_ROWS = [
   },
 ];
 
-const FAQS = [
-  {
-    q: 'What Is Custom Software Development?',
-    a: 'Custom software development is the process of designing, building, testing, and maintaining applications around your exact business rules, user roles, integrations, and security requirements instead of forcing your team to adapt to rigid off-the-shelf tools.',
-  },
-  {
-    q: 'Can You Integrate With Existing ERP or CRM?',
-    a: 'Yes. We build REST and webhook integrations, scheduled data sync pipelines, and middleware connectors to link new custom modules with your existing ERP, CRM, accounting, payment, or inventory systems.',
-  },
-  {
-    q: 'Who Owns the Code and Data?',
-    a: 'IP and source code ownership terms are defined in your contract. Under standard client-owned engagements, you receive repository access, source code, database schemas, and deployment documentation upon agreed milestone handover.',
-  },
-  {
-    q: 'How Long Does a Project Take?',
-    a: 'Timelines depend on the number of user roles, integrations, data migration scope, and approval gates. A focused internal tool takes less time than a multi-module ERP or multi-tenant SaaS platform; we provide a phased schedule after scoping.',
-  },
-  {
-    q: 'Can You Build an MVP or Enterprise SaaS?',
-    a: 'Yes. We build both focused MVPs to validate product-market fit and multi-tenant SaaS platforms with role-based access control, tenant isolation, billing integration, and audit logging.',
-  },
-  {
-    q: 'What Support Is Available After Launch?',
-    a: 'We offer structured post-launch handover, bug-fix stabilization, cloud monitoring, security patching, and ongoing feature enhancement retainers tailored to your operational needs.',
-  },
-];
-
 export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPageProps> = ({
   onOpenScopingModal,
-  onOpenCallModal,
 }) => {
   const [selectedTechCategory, setSelectedTechCategory] = useState('frontend');
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const filteredTechItems = TECH_ITEMS.filter(
     (item) => item.category === selectedTechCategory
   );
 
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index);
-  };
-
-  const handleRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    e.preventDefault();
-    navigateTo(path);
-  };
-
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-800 font-body selection:bg-[#0066ff] selection:text-white">
+    <main className="min-h-screen bg-[#f8fafc] text-slate-800 font-body selection:bg-[#0066ff] selection:text-white">
       {/* 1. HERO SECTION */}
       <section className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden bg-gradient-to-b from-[#eef4ff] via-[#f8fafc] to-[#ffffff] border-b border-slate-200/60">
         <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
@@ -261,43 +227,43 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Column */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#0066ff] text-xs sm:text-sm font-semibold tracking-wide">
-                <span>INDIA-BASED CUSTOM SOFTWARE ENGINEERING</span>
-              </div>
+            <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                <a href="/" className="text-blue-700 hover:underline">Home</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Custom Software Development</span>
+              </nav>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-black tracking-tight text-slate-900 leading-[1.12]">
+              <h1 className="text-balance text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-black tracking-tight text-slate-900 leading-[1.12]">
                 Custom Software Development Company in India
               </h1>
 
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Asthasoft develops custom software around the way your business works. We help companies plan and
-                build business applications, workflow automation, enterprise platforms and SaaS products that
-                connect with existing systems. From requirement discovery and design to development, testing and
-                deployment, our team works with you to define the right scope, integrations and support needs.
-                Share your requirements to discuss a practical development roadmap and project estimate.
+                Asthasoft builds business applications, ERP and CRM systems, and SaaS products around
+                the way your team works. We connect your existing tools so staff can track orders,
+                approve requests and reconcile payments without entering the same data twice.
               </p>
 
               <div className="space-y-2.5 pt-1">
                 <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Clear deliverables, acceptance gates, and repository handover terms</span>
+                  <span>Agree on the first release and its scope</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Business applications, ERP/CRM modules, SaaS MVPs, and API integrations</span>
+                  <span>Review a prototype with your team</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>India-based engineering team with timezone overlap for global delivery</span>
+                  <span>Plan deployment, handover and support</span>
                 </div>
               </div>
 
-              <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onOpenScopingModal('Custom Software Hero')}
-                  className="px-8 py-4 rounded-xl bg-[#0066ff] hover:bg-[#0052cc] text-white font-semibold text-base shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+                  className="px-4 sm:px-7 py-4 rounded-xl bg-[#0066ff] hover:bg-[#0052cc] text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                 >
                   <span>Request a Project Scope &amp; Estimate</span>
                   <ArrowRight className="w-4 h-4" />
@@ -319,7 +285,10 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                 <div className="relative rounded-3xl overflow-hidden bg-white p-3 shadow-2xl shadow-blue-500/10 border border-slate-200/80">
                   <img
                     src="/custom_software_hero.jpg"
-                    alt="Asthasoft custom software architecture and modular system layers"
+                    width={1024}
+                    height={1024}
+                    fetchPriority="high"
+                    alt="Illustration of a processor and stacked circuit boards"
                     className="w-full h-auto object-cover rounded-2xl"
                   />
 
@@ -329,10 +298,10 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                     </div>
                     <div>
                       <div className="text-sm font-extrabold text-slate-900 leading-tight">
-                        SRS, Repo &amp; Runbook Handover
+                        Project handover
                       </div>
                       <div className="text-xs font-medium text-slate-600 mt-0.5">
-                        Milestone-based delivery with clear acceptance criteria
+                        Requirements, code and deployment guide
                       </div>
                     </div>
                   </div>
@@ -345,12 +314,12 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
       </section>
 
       {/* 2. SERVICES TAXONOMY */}
-      <section id="software-solutions" className="py-16 sm:py-24 bg-[#f8fafc]">
+      <section id="software-solutions" className="scroll-mt-24 py-16 sm:py-24 bg-[#f8fafc]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7 space-y-3">
               <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
-                SERVICE TAXONOMY
+                WHAT WE BUILD
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
                 Custom Software Development Services We Offer
@@ -358,8 +327,8 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
             </div>
             <div className="lg:col-span-5">
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                Each engagement is scoped around real users, measurable workflows, concrete deliverables, and
-                clean integrations with your existing systems.
+                Start with the people who will use the software. These examples show how their tasks
+                shape the features, deliverables and integrations in a project scope.
               </p>
             </div>
           </div>
@@ -419,16 +388,11 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
             </div>
             <div className="lg:col-span-5">
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                We map operational bottlenecks into clear user roles, module boundaries, and integration points.
-                The workflow sequences below are illustrative examples; see our{' '}
-                <a
-                  href="/our-work"
-                  onClick={(e) => handleRouteClick(e, '/our-work')}
-                  className="text-[#0066ff] font-semibold hover:underline"
-                >
-                  published case studies
-                </a>{' '}
-                for shipped client and product systems.
+                These examples illustrate how a workflow can connect several teams. For a working
+                example, see the{' '}
+                <a href="#jsd-fleet" className="text-blue-700 font-semibold underline">
+                  JSD fleet dashboard
+                </a>.
               </p>
             </div>
           </div>
@@ -463,7 +427,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                   <div className="pt-5 mt-5 border-t border-slate-800">
                     <a
                       href={item.linkHref}
-                      onClick={(e) => handleRouteClick(e, item.linkHref)}
+
                       className="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1.5"
                     >
                       <span>{item.linkLabel}</span>
@@ -488,8 +452,8 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               Enterprise Software Development and SaaS Engineering
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Built for procurement, engineering, and security reviewers who need concrete architecture
-              standards and explicit handover criteria.
+              For an enterprise rollout, agree on how to test the system before signing off.
+              The checks below can form part of your acceptance plan.
             </p>
           </div>
 
@@ -499,9 +463,8 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                 Enterprise Applications and Modernization
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                We replace brittle spreadsheets and legacy monoliths incrementally using documented API
-                contracts, staged data migration scripts, and parallel-run validation so daily operations stay
-                uninterrupted during cutover.
+                Move one workflow at a time. For a billing migration, compare invoice counts and
+                totals in both systems, investigate mismatches and agree when to roll back.
               </p>
             </div>
 
@@ -510,9 +473,8 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                 Multi-tenant SaaS and Product Engineering
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                We implement strict tenant isolation at the data and auth layer, configurable role permissions,
-                subscription billing hooks, and modular feature flags so your product scales cleanly across
-                customer accounts.
+                Define which records each customer can access. Test that a user from one company
+                cannot open another company’s invoices, including through a direct API request.
               </p>
             </div>
 
@@ -521,12 +483,29 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                 Security, Scalability and Integration
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Engineering includes SSO and RBAC enforcement, input validation, audit trails, automated
-                database backups, load and recovery testing, and a formal handover checklist covering
-                repositories, environment configs, and runbooks.
+                Map risks such as unauthorised exports or lost orders. Include role checks, audit logs,
+                a peak-load test and a timed backup restore in the test report.
               </p>
             </div>
           </div>
+
+          <figure className="mt-8 rounded-2xl border border-blue-100 bg-blue-50 p-6">
+            <figcaption className="font-bold text-slate-900">Example architecture for a customer portal</figcaption>
+            <ol className="my-5 grid gap-3 sm:grid-cols-4">
+              {['Web or mobile app', 'Sign-in and role checks', 'Orders API', 'Customer records'].map((step, index) => (
+                <li key={step} className="flex items-center gap-2 rounded-xl bg-white p-4 text-sm font-semibold">
+                  <span className="text-blue-700">{index + 1}</span>{step}
+                </li>
+              ))}
+            </ol>
+            <p className="text-sm leading-relaxed text-slate-700">
+              A customer signs in through the portal or a{' '}
+              <a href="/mobile-app-development-company" className="text-blue-700 underline">mobile app</a>.
+              The API checks their role and organisation before reading an order. The same access
+              rules apply on both devices. At handover, check the API documentation and test results
+              against those rules.
+            </p>
+          </figure>
         </div>
       </section>
 
@@ -541,9 +520,9 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               Custom Software vs Off-the-Shelf Software
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Custom software is not automatically cheaper or faster than packaged tools. Many businesses use a
-              hybrid approach—keeping standard accounting or email off-the-shelf while building custom software
-              for core differentiators.
+              Compare the cost of configuring an existing product with building and maintaining your own.
+              A hybrid approach can work well. Keep your accounting package and build a dispatch tool
+              that sends approved invoices to it.
             </p>
           </div>
 
@@ -565,25 +544,25 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               <ul className="space-y-2 text-sm text-slate-600 list-disc pl-5">
                 <li>Your workflow matches standard accounting, HR payroll, or helpdesk templates.</li>
                 <li>You need a tool live within days and can adapt internal processes to fit it.</li>
-                <li>You prefer zero responsibility for hosting, upgrades, or ongoing engineering.</li>
-                <li>A low-cost SaaS tool plus a small API integration solves 90% of the bottleneck.</li>
+                <li>You want the vendor to manage hosting and upgrades.</li>
+                <li>A standard subscription and a small integration cover your essential tasks.</li>
               </ul>
             </div>
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
-            <table className="w-full text-left border-collapse bg-white text-sm">
+            <table aria-label="Custom and packaged software comparison" className="w-full text-left border-collapse bg-white text-sm">
               <thead>
                 <tr className="bg-slate-900 text-white">
-                  <th className="py-3.5 px-5 font-bold">Factor</th>
-                  <th className="py-3.5 px-5 font-bold">Custom build</th>
-                  <th className="py-3.5 px-5 font-bold">Off-the-shelf</th>
+                  <th scope="col" className="py-3.5 px-5 font-bold">Factor</th>
+                  <th scope="col" className="py-3.5 px-5 font-bold">Custom build</th>
+                  <th scope="col" className="py-3.5 px-5 font-bold">Off-the-shelf</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {DECISION_TABLE_ROWS.map((row) => (
                   <tr key={row.factor} className="hover:bg-slate-50/70">
-                    <td className="py-3.5 px-5 font-semibold text-slate-900">{row.factor}</td>
+                    <th scope="row" className="py-3.5 px-5 font-semibold text-slate-900">{row.factor}</th>
                     <td className="py-3.5 px-5 text-slate-700">{row.custom}</td>
                     <td className="py-3.5 px-5 text-slate-600">{row.offTheShelf}</td>
                   </tr>
@@ -605,7 +584,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               Our Custom Software Development Process
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Each stage ends with concrete artifacts and approval gates so you always know what happens next.
+              At each stage, your team reviews the work and decides whether to proceed or revise the scope.
             </p>
           </div>
 
@@ -614,9 +593,8 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               <div className="text-2xl font-black text-[#0066ff]">01</div>
               <h3 className="text-lg font-bold text-white">Discovery and Scope</h3>
               <p className="text-slate-300 text-sm leading-relaxed">
-                Map user roles, business rules, and third-party APIs.{' '}
-                <strong className="text-white">Artifacts:</strong> Software Requirement Specification (SRS),
-                integration list, and milestone plan.
+                Identify users, rules and integrations. Approve a software requirements specification
+                (SRS) with milestones and a test for each essential task.
               </p>
             </div>
 
@@ -624,9 +602,8 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               <div className="text-2xl font-black text-[#0066ff]">02</div>
               <h3 className="text-lg font-bold text-white">Architecture and Prototyping</h3>
               <p className="text-slate-300 text-sm leading-relaxed">
-                Validate screen flows and data models before full engineering.{' '}
-                <strong className="text-white">Artifacts:</strong> Clickable UI prototype, database schema,
-                and API contract draft.
+                Walk through a clickable prototype with end users. Review the data model and draft API
+                contracts before approving the build.
               </p>
             </div>
 
@@ -634,9 +611,8 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               <div className="text-2xl font-black text-[#0066ff]">03</div>
               <h3 className="text-lg font-bold text-white">Development and Demos</h3>
               <p className="text-slate-300 text-sm leading-relaxed">
-                Iterative two-week sprints on staging with regular walkthroughs.{' '}
-                <strong className="text-white">Artifacts:</strong> Staging builds, sprint acceptance notes,
-                and Git repository commits.
+                Try each working release in a test environment. Record accepted features and agree
+                on any cost or schedule changes before adding new work.
               </p>
             </div>
 
@@ -644,9 +620,8 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               <div className="text-2xl font-black text-[#0066ff]">04</div>
               <h3 className="text-lg font-bold text-white">Testing, Rollout and Support</h3>
               <p className="text-slate-300 text-sm leading-relaxed">
-                Structured QA, data migration, and production cutover.{' '}
-                <strong className="text-white">Artifacts:</strong> Testing report, migration plan, repo
-                access, and deployment runbook.
+                Review the test report and migration plan before launch. Confirm repository access,
+                deployment instructions, recovery steps and support contacts at handover.
               </p>
             </div>
           </div>
@@ -654,7 +629,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
       </section>
 
       {/* 7. COST & TIMELINE FACTORS */}
-      <section className="py-16 sm:py-24 bg-[#f8fafc]">
+      <section id="project-cost" className="scroll-mt-24 py-16 sm:py-24 bg-[#f8fafc]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10 space-y-3">
             <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
@@ -686,8 +661,8 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                 Typical Project Phases and Timelines
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Projects are phased into Discovery &amp; Prototype, Core Build Sprints, QA &amp; UAT, and
-                Production Rollout. Phased delivery lets teams launch high-priority workflows first.
+                For a factory pilot, start with work orders in one store. Check stock counts against
+                existing records before adding barcode scanning or rolling out to other sites.
               </p>
             </div>
 
@@ -696,25 +671,26 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                 Fixed-Scope vs Dedicated Team Engagement
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Choose Fixed-Scope milestones when requirements are locked via SRS, or a Dedicated Team model
-                when product priorities evolve sprint by sprint.
+                Fixed scope suits agreed milestones. Time and materials billing fits exploratory work
+                with a spending cap. A dedicated team suits a changing product roadmap. Ask how changes
+                are priced and approved.
               </p>
             </div>
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
-            <table className="w-full text-left border-collapse bg-white text-sm">
+            <table aria-label="Project scope and cost factors" className="w-full text-left border-collapse bg-white text-sm">
               <thead>
                 <tr className="bg-slate-900 text-white">
-                  <th className="py-3.5 px-5 font-bold">Project type</th>
-                  <th className="py-3.5 px-5 font-bold">Scope example</th>
-                  <th className="py-3.5 px-5 font-bold">Main cost/timeline drivers</th>
+                  <th scope="col" className="py-3.5 px-5 font-bold">Project type</th>
+                  <th scope="col" className="py-3.5 px-5 font-bold">Scope example</th>
+                  <th scope="col" className="py-3.5 px-5 font-bold">Main cost/timeline drivers</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {COST_SCOPE_ROWS.map((row) => (
                   <tr key={row.projectType} className="hover:bg-slate-50/70">
-                    <td className="py-3.5 px-5 font-semibold text-slate-900">{row.projectType}</td>
+                    <th scope="row" className="py-3.5 px-5 font-semibold text-slate-900">{row.projectType}</th>
                     <td className="py-3.5 px-5 text-slate-700">{row.scopeExample}</td>
                     <td className="py-3.5 px-5 text-slate-600">{row.drivers}</td>
                   </tr>
@@ -748,15 +724,15 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                     Real Projects and Measurable Outcomes
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Review our shipped software systems—including JSD Car Rental &amp; Fleet Operations ERP,
-                    AsthaSMS messaging infrastructure, and AsthaPay payment workflows—with real interface
-                    screenshots and architecture notes.
+                    Our portfolio includes JSD’s fleet operations software, AsthaSMS messaging
+                    and AsthaPay payments. When planning your own rollout, choose a measure such
+                    as the time from booking to dispatch and record a baseline before launch.
                   </p>
                 </div>
                 <div className="pt-2">
                   <a
                     href="/our-work"
-                    onClick={(e) => handleRouteClick(e, '/our-work')}
+
                     className="text-xs font-bold text-[#0066ff] hover:underline inline-flex items-center gap-1"
                   >
                     <span>View Our Work &amp; Case Studies</span>
@@ -773,9 +749,9 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                   Source Code Ownership and Data Security
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Engagements start with mutual NDA protection. We design around role-based access control
-                  (RBAC), encrypted transport, automated backups, and explicit source-code, repository, and
-                  credential handover terms in your agreement.
+                  You can request an NDA before sharing sensitive details. Agree on data access,
+                  backup responsibilities and who will control the repository and cloud accounts
+                  after handover.
                 </p>
               </div>
 
@@ -787,13 +763,41 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                   India-Based Collaboration and Post-Launch Support
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Work directly with our India-based engineers with overlapping hours for Indian, Middle
-                  East, UK, and US teams. Post-launch terms cover stabilization, monitoring, and scoped
-                  enhancement retainers.
+                  Our team is based in Jalore, Rajasthan. For remote projects, agree on meeting
+                  times, who signs off releases and how to report problems after launch. Support
+                  hours and response targets depend on the agreement.
                 </p>
               </div>
             </div>
           </div>
+
+          <article id="jsd-fleet" className="scroll-mt-24 grid items-center gap-8 lg:grid-cols-2">
+            <div className="space-y-3">
+              <h3 className="text-2xl font-bold text-slate-900">JSD Car Rental &amp; Fleet Operations ERP</h3>
+              <p className="leading-relaxed text-slate-600">
+                Before assigning a vehicle, a rental agent needs to know which cars are available at
+                the requested branch for the entire booking period. JSD’s web dashboard brings
+                branch and date searches together with fleet status, assignment and returns.
+              </p>
+              <p className="leading-relaxed text-slate-600">
+                At dispatch, staff can record the opening odometer reading, check the deposit and
+                review the invoice breakdown in the same booking workflow.
+              </p>
+              <a href="/car-rental-software-development" className="inline-block font-semibold text-blue-700 underline">
+                Explore car rental software development
+              </a>
+            </div>
+            <figure>
+              <a href="/our-work">
+                <img src="/works/car-rental-dashboard.png" width={1024} height={422} loading="lazy"
+                  className="w-full rounded-xl border border-slate-200"
+                  alt="View the JSD case study showing branch and date filters above the fleet availability summary" />
+              </a>
+              <figcaption className="mt-3 text-sm text-slate-600">
+                The filters above the fleet counts let staff check a specific branch and rental period.
+              </figcaption>
+            </figure>
+          </article>
 
           {/* Interactive Technology Stack Explorer (subsection without competing H2) */}
           <div className="pt-8 border-t border-slate-200">
@@ -823,6 +827,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                     <button
                       key={cat.id}
                       type="button"
+                      aria-pressed={isActive}
                       onClick={() => setSelectedTechCategory(cat.id)}
                       className={`w-full text-left px-4 py-3 rounded-xl font-semibold text-sm transition-all flex items-center justify-between cursor-pointer ${
                         isActive
@@ -845,7 +850,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
 
               <div className="lg:col-span-8 bg-[#f8fafc] rounded-2xl p-6 sm:p-8 border border-slate-200 min-h-[360px]">
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                  <AnimatePresence mode="popLayout">
+                  <AnimatePresence mode="popLayout" initial={false}>
                     {filteredTechItems.map((tech) => (
                       <motion.div
                         key={tech.name}
@@ -872,7 +877,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
       </section>
 
       {/* 9. FREQUENTLY ASKED QUESTIONS */}
-      <section className="py-16 sm:py-24 bg-[#f8fafc]">
+      <section id="faq" aria-label="Frequently asked questions" className="scroll-mt-24 py-16 sm:py-24 bg-[#f8fafc]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 space-y-4">
@@ -893,49 +898,28 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
                 </p>
                 <button
                   type="button"
-                  onClick={() => onOpenCallModal('FAQ Consultation')}
+                  onClick={() => onOpenScopingModal('Custom Software FAQ Consultation')}
                   className="text-xs font-bold text-[#0066ff] flex items-center gap-1.5 hover:underline cursor-pointer"
                 >
                   <PhoneCall className="w-3.5 h-3.5" />
-                  <span>Schedule a Discovery Call</span>
+                  <span>Request a Discovery Call</span>
                 </button>
               </div>
             </div>
 
             <div className="lg:col-span-8 space-y-3">
-              {FAQS.map((faq, index) => {
-                const isOpen = openFaqIndex === index;
-                return (
-                  <div
-                    key={faq.q}
-                    className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-xs"
-                  >
-                    <h3 className="m-0">
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => toggleFaq(index)}
-                        className="w-full text-left p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/60 transition-colors"
-                      >
-                        <span className="font-bold text-slate-900 text-sm sm:text-base">{faq.q}</span>
-                        <div
-                          className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-transform ${
-                            isOpen ? 'bg-[#0066ff] text-white rotate-180' : 'bg-slate-100 text-slate-500'
-                          }`}
-                        >
-                          <ChevronDown className="w-4 h-4" />
-                        </div>
-                      </button>
+              {customSoftwareFaqs.map(({ question, answer }, index) => (
+                <details key={question} name="custom-software-faq" open={index === 0}
+                  className="group border border-slate-200 rounded-xl bg-white shadow-xs">
+                  <summary className="list-none p-5 cursor-pointer hover:bg-slate-50 rounded-xl">
+                    <h3 className="flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
+                      {question}
+                      <ChevronDown aria-hidden="true" className="w-5 h-5 shrink-0 text-blue-700 group-open:rotate-180" />
                     </h3>
-
-                    {isOpen && (
-                      <div className="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
-                        {faq.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                  </summary>
+                  <p className="px-5 pb-5 text-slate-600 text-sm leading-relaxed">{answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </div>
@@ -949,8 +933,11 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
           </h2>
           <p className="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Our discovery call covers your target users, priority workflows, system integrations, security
-            needs, and timeline constraints—followed by a structured scope brief and written quotation.
+            needs and deadlines. We use those details to prepare a scope brief and a written estimate.
           </p>
+          <a href="/custom-software-project-brief.txt" download className="inline-block underline underline-offset-4">
+            Download the project scope checklist (TXT)
+          </a>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               type="button"
@@ -962,7 +949,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
             </button>
             <a
               href="/contact"
-              onClick={(e) => handleRouteClick(e, '/contact')}
+
               className="px-8 py-4 rounded-full border border-white/40 hover:bg-white/10 text-white font-semibold text-base transition-all inline-flex items-center gap-2"
             >
               <ShieldCheck className="w-4 h-4" />
@@ -971,6 +958,6 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };

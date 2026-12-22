@@ -338,7 +338,12 @@ export const OurWorkPage: React.FC<OurWorkPageProps> = ({
                 JSD Car Rental & Fleet Operations ERP
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
-                A custom enterprise web application engineered for self-drive vehicle rentals, live fleet telemetry, automated 18% GST billing, and branch dispatching.
+                This web application connects self-drive bookings, fleet tracking, GST billing and branch dispatch.
+                Explore our{' '}
+                <a href="/custom-software-development" className="font-semibold text-blue-700 underline">
+                  custom software development services
+                </a>{' '}
+                for similar business workflows.
               </p>
             </div>
 

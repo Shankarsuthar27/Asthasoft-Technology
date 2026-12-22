@@ -116,8 +116,8 @@ export const CapabilitiesGrid: React.FC<CapabilitiesGridProps> = ({
             {capabilities.slice(0, 3).map((item) => (
               <div
                 key={item.id}
-                className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between hover:bg-[#fafcff] transition-colors group cursor-pointer"
-                onClick={() => onOpenScopingModal(`Capability: ${item.title}`)}
+                className="relative p-6 sm:p-8 lg:p-10 flex flex-col justify-between hover:bg-[#fafcff] transition-colors group cursor-pointer"
+                onClick={item.id === 'custom-software' ? undefined : () => onOpenScopingModal(`Capability: ${item.title}`)}
               >
                 <div className="space-y-4">
                   {/* Icon */}
@@ -139,7 +139,11 @@ export const CapabilitiesGrid: React.FC<CapabilitiesGridProps> = ({
                 {/* Explore More link matching Image 2 */}
                 <div className="pt-5 sm:pt-6">
                   <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0066ff] group-hover:gap-2.5 transition-all">
-                    <span>Explore More</span>
+                    {item.id === 'custom-software' ? (
+                      <a href="/custom-software-development" className="after:absolute after:inset-0">
+                        Explore custom software development
+                      </a>
+                    ) : <span>Explore More</span>}
                     <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>

@@ -14,7 +14,7 @@ const directoryData: DirectoryColumn[] = [
   {
     title: 'Custom Software Development (Enterprise)',
     items: [
-      { label: 'Custom Software Development Company for Enterprises', path: '/custom-software-development' },
+      { label: 'Custom Software Development Services', path: '/custom-software-development' },
       { label: 'Hire Dedicated Custom Software Development Team' },
       { label: 'Bespoke Business Software Development Services' },
       { label: 'Custom SaaS Application Development Agency' },
@@ -59,18 +59,14 @@ const directoryData: DirectoryColumn[] = [
     ],
   },
   {
-    title: 'Regional Pods & Global Delivery',
+    title: 'Project Planning & Delivery',
     items: [
-      { label: 'Custom Software Development Company in Delhi NCR' },
-      { label: 'Custom Software Development Company in Bangalore' },
-      { label: 'Custom Software Development Company in Noida', path: '/custom-software-development' },
-      { label: 'Custom Software Development Company in Hyderabad' },
-      { label: 'Custom Software Development Company in Mumbai' },
-      { label: 'Custom Software Development Company in Dubai' },
-      { label: 'Custom Software Development Company in USA & Global' },
-      { label: 'Off-Shore App Development Company', path: '/mobile-app-development-company' },
-      { label: 'Web Development Company in Noida' },
-      { label: 'Mobile App Development Company in India' },
+      { label: 'Custom Software Development in India', path: '/custom-software-development' },
+      { label: 'Mobile App Development', path: '/mobile-app-development-company' },
+      { label: 'Hotel Management Software', path: '/hotel-pms-software-development' },
+      { label: 'Car Rental Software', path: '/car-rental-software-development' },
+      { label: 'Client Projects and Case Studies', path: '/our-work' },
+      { label: 'Discuss Your Requirements', path: '/contact' },
     ],
   },
 ];

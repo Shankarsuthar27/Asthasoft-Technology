@@ -415,10 +415,10 @@ export const MobileAppDevelopmentPage: React.FC<MobileAppDevelopmentPageProps> =
                 Scalable Backend & Cloud APIs
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                Ultra-fast GraphQL & REST endpoints, serverless AWS architectures, Firebase real-time synchronizations, and zero-latency WebSocket integrations.
+                Connect your app to business systems using GraphQL or REST APIs, AWS and Firebase.
               </p>
               <div className="text-xs font-semibold text-[#0066ff] flex items-center gap-1 group-hover:gap-2 transition-all">
-                <span>Explore cloud backends</span>
+                <a href="/custom-software-development">Custom software and API integration</a>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>
             </motion.div>

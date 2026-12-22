@@ -1,0 +1,35 @@
+Asthasoft | Custom software project brief
+
+Use this worksheet to plan a first release. Replace each prompt with your
+notes. Leave undecided items open for discussion. Keep passwords, personal
+records and confidential documents out of this brief.
+
+1. Goal
+What task takes too long or causes errors today?
+How do you measure it now, and what would a successful change look like?
+
+2. People and workflow
+Who performs, approves and reviews the work? How many people and locations?
+Describe one typical transaction from start to finish and one exception.
+
+3. First release
+Which modules, screens and reports are essential? What can wait?
+What should users be able to demonstrate before you accept the release?
+
+4. Data and integrations
+Which tools, APIs and files supply data? Which system owns each record?
+What history needs migration? Who can provide test access or sample data?
+
+5. Access and operations
+Which roles can view, edit or export records? Is an NDA needed?
+List sign-in, audit, backup, recovery and hosting requirements.
+
+6. Budget and dates
+What budget and currency should we plan for? Separate build and running costs.
+What is the target date, why does it matter and which approvals could delay it?
+
+7. Handover and support
+Who approves changes, receives the code and manages deployment?
+What training, support hours, time zone and response targets do you need?
+
+Share a short summary at https://www.asthasoftindia.com/contact

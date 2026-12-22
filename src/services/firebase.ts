@@ -1,6 +1,3 @@
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { getFirestore, collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { getFunctions, httpsCallable } from "firebase/functions";
 import type { LeadFormData, QuickCallFormData, QuickEnquiryFormData } from "../components/funnels/LeadSchema";
 
 // Environment variables or production config
@@ -12,11 +9,6 @@ const firebaseConfig = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "123456789012",
   appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:123456789012:web:abcdef123456",
 };
-
-// Singleton initialization
-const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-export const db = getFirestore(app);
-export const functions = getFunctions(app);
 
 // Check if live Firebase production credentials are provided
 const isConfigured = Boolean(
@@ -32,10 +24,7 @@ export interface SubmissionResponse {
   mode: "live" | "simulated";
 }
 
-/**
- * Submits lead enquiry either to Firebase Cloud Functions (if live)
- * or to local audit storage with full network telemetry simulation.
- */
+// Email delivery is handled separately when Firebase is unavailable.
 export async function submitEnquiry(data: LeadFormData): Promise<SubmissionResponse> {
   const clientMetadata = {
     userAgent: navigator.userAgent,
@@ -51,15 +40,21 @@ export async function submitEnquiry(data: LeadFormData): Promise<SubmissionRespo
 
   if (isConfigured) {
     try {
-      const callable = httpsCallable<typeof payload, SubmissionResponse>(functions, "submitEnquiry");
-      const result = await callable(payload);
-      return {
-        ...result.data,
-        mode: "live",
-      };
-    } catch (error: any) {
-      console.warn("Cloud function invocation fallback to Firestore direct:", error);
+      const { initializeApp, getApps, getApp } = await import("firebase/app");
+      const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+      const { getFunctions, httpsCallable } = await import("firebase/functions");
+      const functions = getFunctions(app);
       try {
+        const callable = httpsCallable<typeof payload, SubmissionResponse>(functions, "submitEnquiry");
+        const result = await callable(payload);
+        return {
+          ...result.data,
+          mode: "live",
+        };
+      } catch (error: any) {
+        console.warn("Cloud function invocation fallback to Firestore direct:", error);
+        const { getFirestore, collection, addDoc, serverTimestamp } = await import("firebase/firestore");
+        const db = getFirestore(app);
         const docRef = await addDoc(collection(db, "enquiries"), {
           ...payload,
           status: "new",
@@ -68,45 +63,19 @@ export async function submitEnquiry(data: LeadFormData): Promise<SubmissionRespo
         return {
           success: true,
           enquiryId: docRef.id,
-          message: "Enquiry successfully logged. NDA confirmation and scoping brief dispatched.",
+          message: "Enquiry successfully logged. Our team will follow up.",
           mode: "live",
         };
-      } catch (firestoreErr) {
-        console.error("Firestore write failed:", firestoreErr);
       }
+    } catch (error) {
+      console.warn("Could not save the enquiry to Firebase.", error);
     }
   }
 
-  // High-fidelity local simulation mode (zero crashes, real-time logging, persisted to localStorage audit)
-  await new Promise((resolve) => setTimeout(resolve, 850));
-
-  const simulatedId = `ASTHA-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 899 + 100)}`;
-  
-  // Save to local audit logs for inspection
-  try {
-    const existing = JSON.parse(localStorage.getItem("asthasoft_audit_enquiries") || "[]");
-    existing.unshift({
-      id: simulatedId,
-      ...payload,
-      createdAt: new Date().toISOString(),
-      status: "new",
-    });
-    localStorage.setItem("asthasoft_audit_enquiries", JSON.stringify(existing.slice(0, 50)));
-  } catch (e) {
-    // Ignore storage errors
-  }
-
-  console.group("%c🚀 [Asthasoft Lead Capture Engine]", "color: #f58634; font-weight: bold; font-size: 13px;");
-  console.log("Enquiry Ticket ID:", simulatedId);
-  console.log("Lead Payload:", payload);
-  console.log("NDA Status: Confirmed & Cryptographically Queued");
-  console.log("Dispatch Target: Slack Webhook #enterprise-leads & Client Auto-responder");
-  console.groupEnd();
-
   return {
-    success: true,
-    enquiryId: simulatedId,
-    message: `Scoping session ticket #${simulatedId} confirmed. Senior SDE assigned with NDA guarantee.`,
+    success: false,
+    enquiryId: `ASTHA-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 899 + 100)}`,
+    message: "Enquiry has not been saved.",
     mode: "simulated",
   };
 }

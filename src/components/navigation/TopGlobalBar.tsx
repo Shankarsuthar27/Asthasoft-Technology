@@ -55,39 +55,9 @@ export const TopGlobalBar: React.FC = () => {
             </a>
           </div>
 
-          {/* Center: Infinite Credentials Marquee */}
-          <div className="hidden xl:flex flex-1 max-w-lg mx-4 overflow-hidden relative">
-            <div className="marquee-track flex items-center gap-5 whitespace-nowrap text-[11px] font-medium text-slate-300">
-              <span className="flex items-center gap-1 text-emerald-400">
-                <span>📍</span> Glitz Cinema, Jalore, Rajasthan 343001
-              </span>
-              <span className="text-white/30">·</span>
-              <span className="flex items-center gap-1 text-amber-400">
-                <span>🏆</span> CMMI Level 5 Certified
-              </span>
-              <span className="text-white/30">·</span>
-              <span className="text-slate-200">ISO 27001 Certified</span>
-              <span className="text-white/30">·</span>
-              <span className="text-sky-400">500+ Enterprises Served Globally</span>
-              <span className="text-white/30">·</span>
-              <span className="text-slate-200">10+ Years of Engineering Excellence</span>
-              <span className="text-white/30">·</span>
-              {/* Duplicate track for seamless infinite marquee loop */}
-              <span className="flex items-center gap-1 text-emerald-400">
-                <span>📍</span> Glitz Cinema, Jalore, Rajasthan 343001
-              </span>
-              <span className="text-white/30">·</span>
-              <span className="flex items-center gap-1 text-amber-400">
-                <span>🏆</span> CMMI Level 5 Certified
-              </span>
-              <span className="text-white/30">·</span>
-              <span className="text-slate-200">ISO 27001 Certified</span>
-              <span className="text-white/30">·</span>
-              <span className="text-sky-400">500+ Enterprises Served Globally</span>
-              <span className="text-white/30">·</span>
-              <span className="text-slate-200">10+ Years of Engineering Excellence</span>
-            </div>
-          </div>
+          <span className="hidden xl:block text-slate-200">
+            Glitz Cinema, Jalore, Rajasthan 343001, India
+          </span>
 
           {/* Right: Social Media Channels */}
           <div className="flex items-center gap-1.5 shrink-0">

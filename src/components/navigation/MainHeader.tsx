@@ -196,7 +196,7 @@ export const MainHeader: React.FC<MainHeaderProps> = ({
                             { name: 'Custom Software Development', icon: Globe, href: '/custom-software-development' },
                             { name: 'Mobile App Development', icon: Smartphone, href: '/mobile-app-development-company' },
                             { name: 'Blockchain Development', icon: Layers, href: '#services' },
-                            { name: 'AI Product Development', icon: Cpu, href: '#services-ai' },
+                            { name: 'AI Product Development', icon: Cpu, href: '#tech-domain-ai' },
                             { name: 'SaaS Development', icon: Building2, href: '#services' },
                             { name: 'MVP Development', icon: Package, href: '#services' },
                           ].map((item) => {
@@ -348,7 +348,7 @@ export const MainHeader: React.FC<MainHeaderProps> = ({
                             return (
                               <a
                                 key={item.name}
-                                href="#capabilities"
+                                href="/#capabilities"
                                 onClick={(e) => {
                                   e.preventDefault();
                                   setActiveMenu(null);
@@ -387,7 +387,7 @@ export const MainHeader: React.FC<MainHeaderProps> = ({
                             return (
                               <a
                                 key={item.name}
-                                href="#capabilities"
+                                href="/#capabilities"
                                 onClick={(e) => {
                                   e.preventDefault();
                                   setActiveMenu(null);
@@ -498,7 +498,7 @@ export const MainHeader: React.FC<MainHeaderProps> = ({
                             return (
                               <a
                                 key={item.name}
-                                href="#capabilities"
+                                href="/#capabilities"
                                 onClick={(e) => {
                                   e.preventDefault();
                                   setActiveMenu(null);
@@ -537,7 +537,7 @@ export const MainHeader: React.FC<MainHeaderProps> = ({
                             return (
                               <a
                                 key={item.name}
-                                href="#capabilities"
+                                href="/#capabilities"
                                 onClick={(e) => {
                                   e.preventDefault();
                                   setActiveMenu(null);
@@ -590,10 +590,10 @@ export const MainHeader: React.FC<MainHeaderProps> = ({
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Special glowing circular AI Button matching screenshot */}
             <a
-              href="#services-ai"
+              href="/#tech-domain-ai"
               onClick={(e) => {
                 e.preventDefault();
-                navigateTo('#services-ai');
+                navigateTo('#tech-domain-ai');
               }}
               className="relative flex items-center justify-center group shrink-0 cursor-pointer"
               title="AI Development Services"

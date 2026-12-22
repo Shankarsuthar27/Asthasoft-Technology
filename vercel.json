@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/:page(custom-software-development|mobile-app-development-company|hotel-pms-software-development|car-rental-software-development|our-work|contact)",
+      "destination": "/:page/index.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

@@ -1,18 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
   X,
-  CheckCircle2,
   Check,
-  Clock,
   RefreshCw,
   ArrowRight,
   ShieldCheck,
   AlertCircle,
-  Mail,
 } from 'lucide-react';
 import { LeadSchema, type LeadFormData } from './LeadSchema';
 import { submitEnquiry } from '../../services/firebase';
@@ -58,8 +55,16 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
   const [submissionSuccess, setSubmissionSuccess] = useState<{
     ticketId: string;
     message: string;
-    emailDispatched?: boolean;
+    emailDispatched: boolean;
   } | null>(null);
+
+  const dialog = React.useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current;
+    if (!isOpen || !element) return;
+    element.showModal();
+    return () => element.close();
+  }, [isOpen]);
 
   // Generate arithmetic problem matching screenshot (e.g. 2 x 2 = 4)
   const generateMathProblem = () => {
@@ -82,6 +87,7 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
 
   const {
     register,
+    resetField,
     handleSubmit,
     setValue,
     reset,
@@ -109,6 +115,7 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       generateMathProblem();
+      resetField('mathCaptchaAnswer');
       setSubmissionSuccess(null);
       setCaptchaError(null);
       setValue('source', initialSource || 'Request a Scoping Session Modal');
@@ -126,14 +133,11 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
         setValue('service', 'Custom Enterprise Software');
       }
     }
-  }, [isOpen, initialSource, setValue]);
+  }, [isOpen, initialSource, setValue, resetField]);
 
   const onSubmit = async (data: LeadFormData) => {
     if (Number(data.mathCaptchaAnswer) !== mathProblem.answer) {
-      setCaptchaError(
-        `Incorrect captcha answer (${data.mathCaptchaAnswer}). Please calculate: ${mathProblem.num1} ${mathProblem.operator} ${mathProblem.num2}`
-      );
-      generateMathProblem();
+      setCaptchaError('Incorrect answer. Check the equation and try again.');
       return;
     }
 
@@ -171,6 +175,11 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
         ticketId: response.enquiryId,
       });
 
+      if (!emailResult.success && (response.mode !== 'live' || !response.success)) {
+        setCaptchaError('We could not send your request. Please try again or email sales@asthasoftindia.com.');
+        return;
+      }
+
       try {
         confetti({
           particleCount: 90,
@@ -178,48 +187,42 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
           origin: { y: 0.6 },
           colors: ['#0066ff', '#1d4ed8', '#10b981', '#ff5421'],
         });
-      } catch (e) {
+      } catch {
         // Fallback
       }
 
       setSubmissionSuccess({
         ticketId: response.enquiryId,
-        message: response.message,
+        message: data.ndaRequested
+          ? 'We received your request for a non-disclosure agreement. Please wait for a signed agreement before sharing confidential details.'
+          : 'Our team will use your contact details to discuss the scope of your project.',
         emailDispatched: emailResult.success,
       });
 
       reset();
     } catch (err: any) {
       console.error('Submission failed:', err);
-      setCaptchaError('Transmission failed. Please email asthasofttechnologies@gmail.com directly.');
+      setCaptchaError('We could not send your request. Please email sales@asthasoftindia.com.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <AnimatePresence>
+    <dialog
+      id="popup"
+      ref={dialog}
+      aria-label="Project scoping request"
+      onCancel={onClose}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      className="m-auto w-full max-w-[480px] lg:max-w-[940px] bg-transparent p-2 sm:p-4 backdrop:bg-black/75"
+    >
       {isOpen && (
-        <div
-          id="popup"
-          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
-        >
-          {/* Backdrop Blur */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
-          />
-
-          {/* Modal Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ type: 'spring', damping: 25, stiffness: 320 }}
-            className="relative w-full max-w-[480px] lg:max-w-[940px] bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden z-10 my-auto font-body border border-slate-200/50 max-h-[92vh] overflow-y-auto"
+            className="relative w-full max-w-[480px] lg:max-w-[940px] bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-x-hidden z-10 my-auto font-body border border-slate-200/50 max-h-[92vh] overflow-y-auto"
           >
             {submissionSuccess ? (
               /* Success Confirmation Screen */
@@ -240,20 +243,9 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                   </p>
                 </div>
 
-                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 text-left space-y-2 text-xs text-slate-700">
-                  <div className="flex items-center gap-2 text-emerald-600 font-semibold">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>Cryptographic NDA Automatically Queued</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[#0066ff] font-semibold">
-                    <Mail className="w-4 h-4 shrink-0" />
-                    <span>All Details Emailed to Admin ({import.meta.env.VITE_ADMIN_EMAIL || 'asthasofttechnologies@gmail.com'})</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-slate-600">
-                    <Clock className="w-4 h-4 text-[#1d4ed8] shrink-0" />
-                    <span>Asthasoft Senior Architect will respond within 24 hours.</span>
-                  </div>
-                </div>
+                <p role="status" className="text-sm text-slate-700">
+                  {submissionSuccess.emailDispatched ? 'Enquiry sent to our team.' : 'Enquiry saved. Email delivery could not be confirmed.'}
+                </p>
 
                 <button
                   type="button"
@@ -281,7 +273,7 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                       GET IN TOUCH
                     </span>
                     <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-snug tracking-tight">
-                      Switch to Intelligent Workflows with A Smart Strategy.
+                      What would you like your software to do?
                     </h3>
                   </div>
 
@@ -300,11 +292,11 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                   {/* Bottom: 5 Trust Checkmarks matching Screenshot */}
                   <div className="relative z-10 space-y-2 sm:space-y-2.5 pt-3 sm:pt-0">
                     {[
-                      'No Sales Pressures.',
-                      'Direct Assistance from Senior SDEs.',
-                      'Fast Response within <4h.',
-                      'Follow-the-Sun Model',
-                      'NDA Assurance From Day 1.',
+                      'Who will use it?',
+                      'Which task should it simplify?',
+                      'Which systems need to connect?',
+                      'What is your target launch date?',
+                      'What budget should we plan for?',
                     ].map((item) => (
                       <div key={item} className="flex items-center gap-2.5">
                         <div className="w-4 h-4 rounded-full border border-slate-400 flex items-center justify-center shrink-0">
@@ -337,19 +329,21 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                         Request a Scoping Session
                       </h2>
                       <p className="text-xs sm:text-[13px] text-slate-500 mt-1.5 leading-relaxed">
-                        Share your project scope and our strategic consultants will respond with technical insights within 24 hours.
+                        Tell us about your workflow, priorities and any constraints so we can discuss scope and next steps.
                       </p>
                     </div>
 
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                       {/* Name * */}
                       <div>
-                        <label className="block text-xs font-bold text-slate-800 mb-1">
+                        <label htmlFor="scope-fullName" className="block text-xs font-bold text-slate-800 mb-1">
                           Name <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
                           placeholder="John Doe"
+                          id="scope-fullName"
+                          aria-invalid={Boolean(errors.fullName)}
                           {...register('fullName')}
                           className={`w-full pb-2 pt-1 border-b text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-colors ${
                             errors.fullName
@@ -358,7 +352,7 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                           }`}
                         />
                         {errors.fullName && (
-                          <p className="text-[11px] text-red-500 mt-1">
+                          <p role="alert" className="text-[11px] text-red-500 mt-1">
                             {errors.fullName.message}
                           </p>
                         )}
@@ -368,12 +362,14 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {/* Email * */}
                         <div>
-                          <label className="block text-xs font-bold text-slate-800 mb-1">
+                          <label htmlFor="scope-email" className="block text-xs font-bold text-slate-800 mb-1">
                             Email <span className="text-red-500">*</span>
                           </label>
                           <input
                             type="email"
                             placeholder="john@company.com"
+                            id="scope-email"
+                            aria-invalid={Boolean(errors.email)}
                             {...register('email')}
                             className={`w-full pb-2 pt-1 border-b text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-colors ${
                               errors.email
@@ -382,7 +378,7 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                             }`}
                           />
                           {errors.email && (
-                            <p className="text-[11px] text-red-500 mt-1">
+                            <p role="alert" className="text-[11px] text-red-500 mt-1">
                               {errors.email.message}
                             </p>
                           )}
@@ -390,7 +386,7 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
 
                         {/* Contact Number * with Flag Selector */}
                         <div>
-                          <label className="block text-xs font-bold text-slate-800 mb-1">
+                          <label htmlFor="scope-phone" className="block text-xs font-bold text-slate-800 mb-1">
                             Contact Number <span className="text-red-500">*</span>
                           </label>
                           <div
@@ -415,12 +411,14 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                             <input
                               type="tel"
                               placeholder={selectedCountry.placeholder}
+                              id="scope-phone"
+                              aria-invalid={Boolean(errors.phone)}
                               {...register('phone')}
                               className="w-full text-sm text-slate-900 placeholder:text-slate-400 outline-none bg-transparent"
                             />
                           </div>
                           {errors.phone && (
-                            <p className="text-[11px] text-red-500 mt-1">
+                            <p role="alert" className="text-[11px] text-red-500 mt-1">
                               {errors.phone.message}
                             </p>
                           )}
@@ -429,10 +427,12 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
 
                       {/* Service Required */}
                       <div>
-                        <label className="block text-xs font-bold text-slate-800 mb-1">
+                        <label htmlFor="scope-service" className="block text-xs font-bold text-slate-800 mb-1">
                           Service Required <span className="text-red-500">*</span>
                         </label>
                         <select
+                          id="scope-service"
+                          aria-invalid={Boolean(errors.service)}
                           {...register('service')}
                           className="w-full pb-2 pt-1 border-b text-sm text-slate-900 bg-transparent outline-none transition-colors border-slate-200 focus:border-[#1d4ed8] cursor-pointer font-medium"
                         >
@@ -449,12 +449,14 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
 
                       {/* Project Description (How can we help?) * */}
                       <div>
-                        <label className="block text-xs font-bold text-slate-800 mb-1">
+                        <label htmlFor="scope-projectDescription" className="block text-xs font-bold text-slate-800 mb-1">
                           Project Description (How can we help?) <span className="text-red-500">*</span>
                         </label>
                         <textarea
                           rows={2}
-                          placeholder="Brief us About Your Requirements."
+                          placeholder="Describe the task, users and systems involved."
+                          id="scope-projectDescription"
+                          aria-invalid={Boolean(errors.projectDescription)}
                           {...register('projectDescription')}
                           className={`w-full pb-2 pt-1 border-b text-sm text-slate-900 placeholder:text-slate-400 outline-none resize-none transition-colors ${
                             errors.projectDescription
@@ -463,7 +465,7 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                           }`}
                         />
                         {errors.projectDescription && (
-                          <p className="text-[11px] text-red-500 mt-0.5">
+                          <p role="alert" className="text-[11px] text-red-500 mt-0.5">
                             {errors.projectDescription.message}
                           </p>
                         )}
@@ -484,17 +486,26 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                         </label>
                       </div>
 
+                      <details className="text-xs leading-relaxed text-slate-600">
+                        <summary className="cursor-pointer font-semibold text-blue-700">How we use your enquiry</summary>
+                        <p className="mt-2">
+                          We use your contact details and project description to review your request and
+                          follow up. Please leave out passwords and personal records. For privacy questions,
+                          email <a className="underline" href="mailto:info@asthasoftindia.com">info@asthasoftindia.com</a>.
+                        </p>
+                      </details>
+
                       {/* Bottom Row: Security Check and Submit Button matching Screenshot */}
                       <div className="pt-2 space-y-3">
                         {/* Security Check Box */}
                         <div className="border border-slate-200 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-50/70 flex items-center justify-between text-xs font-mono font-bold text-slate-700 select-none">
-                          <span className="text-[11px] sm:text-xs tracking-tight uppercase">
+                          <label htmlFor="scope-math" className="text-[11px] sm:text-xs tracking-tight uppercase">
                             SECURITY CHECK: {mathProblem.num1} {mathProblem.operator} {mathProblem.num2} =
-                          </span>
+                          </label>
                           <div className="flex items-center gap-2">
                             <input
+                              id="scope-math"
                               type="number"
-                              placeholder=""
                               {...register('mathCaptchaAnswer', { valueAsNumber: true })}
                               className="w-14 h-8 sm:h-9 rounded border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 text-center outline-none focus:border-[#1a44a5]"
                             />
@@ -530,13 +541,13 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
                       </div>
 
                       {captchaError && (
-                        <p className="text-[11px] text-red-500 flex items-center gap-1 mt-1">
+                        <p role="alert" className="text-[11px] text-red-500 flex items-center gap-1 mt-1">
                           <AlertCircle className="w-3.5 h-3.5" />
                           {captchaError}
                         </p>
                       )}
                       {errors.mathCaptchaAnswer && (
-                        <p className="text-[11px] text-red-500">
+                        <p role="alert" className="text-[11px] text-red-500">
                           {errors.mathCaptchaAnswer.message}
                         </p>
                       )}
@@ -546,8 +557,7 @@ export const GlobalScopingModal: React.FC<GlobalScopingModalProps> = ({
               </div>
             )}
           </motion.div>
-        </div>
       )}
-    </AnimatePresence>
+    </dialog>
   );
 };

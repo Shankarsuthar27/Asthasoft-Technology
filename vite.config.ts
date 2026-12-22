@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import {
@@ -6,6 +8,23 @@ import {
   renderCustomerAutoReplyPlainText,
   type ScopingSessionLead,
 } from './src/emails/templates.ts'
+
+// Vite preview otherwise falls back to the homepage for slashless routes.
+function prerenderedPages(): Plugin {
+  return {
+    name: 'preview-prerendered-pages',
+    configurePreviewServer(server) {
+      const dist = resolve(server.config.root, server.config.build.outDir)
+      server.middlewares.use((req, _res, next) => {
+        const path = req.url?.split('?')[0]
+        if (path && /^\/[a-z0-9-]+$/.test(path) && existsSync(resolve(dist, path.slice(1), 'index.html'))) {
+          req.url = req.url?.replace(path, path + '/index.html')
+        }
+        next()
+      })
+    },
+  }
+}
 
 function resendDevApiPlugin(apiKey?: string, adminEmail?: string, fromEmail?: string): Plugin {
   return {
@@ -236,7 +255,7 @@ export default defineConfig(({ mode }) => {
   const fromEmail = env.RESEND_FROM_EMAIL || process.env.RESEND_FROM_EMAIL || 'AsthaSoft Technologies <sales@asthapay.in>';
 
   return {
-    plugins: [react(), resendDevApiPlugin(apiKey, adminEmail, fromEmail)],
+    plugins: [react(), prerenderedPages(), resendDevApiPlugin(apiKey, adminEmail, fromEmail)],
     base: '/',
   };
 });

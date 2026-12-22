@@ -8,7 +8,6 @@ import {
   Send,
   CheckCircle2,
   RefreshCw,
-  Clock,
   ShieldCheck,
 } from 'lucide-react';
 import { QuickEnquirySchema, type QuickEnquiryFormData } from './LeadSchema';
@@ -18,6 +17,7 @@ import { sendLeadEmailNotification } from '../../services/emailService';
 export const PersistentEnquiryDrawer: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [deliveryError, setDeliveryError] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const {
@@ -40,12 +40,13 @@ export const PersistentEnquiryDrawer: React.FC = () => {
   });
 
   const onSubmit = async (data: QuickEnquiryFormData) => {
+    setDeliveryError(false);
     setIsSubmitting(true);
     try {
       const response = await submitQuickEnquiry(data);
       
       // Dispatch real-time lead notification to ADMIN_EMAIL
-      await sendLeadEmailNotification({
+      const delivery = await sendLeadEmailNotification({
         fullName: data.fullName,
         email: data.email,
         countryCode: data.countryCode || '+91',
@@ -59,9 +60,14 @@ export const PersistentEnquiryDrawer: React.FC = () => {
         ticketId: response.enquiryId,
       });
 
-      setSuccessMessage(response.message);
+      if (!delivery.success) {
+        setDeliveryError(true);
+        return;
+      }
+      setSuccessMessage('Our team will review your requirements and contact you about the project.');
       reset();
     } catch (e) {
+      setDeliveryError(true);
       console.error(e);
     } finally {
       setIsSubmitting(false);
@@ -77,6 +83,7 @@ export const PersistentEnquiryDrawer: React.FC = () => {
             type="button"
             onClick={() => {
               setIsOpen(true);
+              setDeliveryError(false);
               setSuccessMessage(null);
             }}
             className="hidden md:flex items-center gap-2 px-3 py-4 bg-[#0066ff] hover:bg-[#0052cc] text-white rounded-l-2xl shadow-2xl shadow-blue-500/35 hover:-translate-x-1.5 transition-all duration-300 group cursor-pointer border border-r-0 border-white/20"
@@ -130,7 +137,7 @@ export const PersistentEnquiryDrawer: React.FC = () => {
                         Quick Project Estimate
                       </h3>
                       <p className="text-xs text-slate-500 font-medium">
-                        Transparent feasibility & ballpark scope in &lt;4h.
+                        Share your requirements and target date.
                       </p>
                     </div>
                   </div>
@@ -168,12 +175,13 @@ export const PersistentEnquiryDrawer: React.FC = () => {
                   <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5 mt-4">
                     {/* Full Name */}
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="estimate-fullName" className="block text-xs font-semibold text-slate-700 mb-1">
                         Full Name
                       </label>
                       <input
                         type="text"
                         placeholder="e.g. Sarah Jenkins"
+                        id="estimate-fullName"
                         {...register('fullName')}
                         className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066ff] focus:bg-white transition-all"
                       />
@@ -184,12 +192,13 @@ export const PersistentEnquiryDrawer: React.FC = () => {
 
                     {/* Email */}
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="estimate-email" className="block text-xs font-semibold text-slate-700 mb-1">
                         Work Email
                       </label>
                       <input
                         type="email"
                         placeholder="e.g. sarah@company.com"
+                        id="estimate-email"
                         {...register('email')}
                         className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066ff] focus:bg-white transition-all"
                       />
@@ -200,11 +209,12 @@ export const PersistentEnquiryDrawer: React.FC = () => {
 
                     {/* Phone Number with Country Code */}
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="estimate-phone" className="block text-xs font-semibold text-slate-700 mb-1">
                         Phone Number
                       </label>
                       <div className="flex gap-2">
                         <select
+                          aria-label="Country code"
                           {...register('countryCode')}
                           className="w-24 px-2 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0066ff] focus:bg-white transition-all cursor-pointer"
                         >
@@ -219,6 +229,7 @@ export const PersistentEnquiryDrawer: React.FC = () => {
                         <input
                           type="tel"
                           placeholder=""
+                          id="estimate-phone"
                           {...register('phone')}
                           className="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066ff] focus:bg-white transition-all"
                         />
@@ -230,10 +241,11 @@ export const PersistentEnquiryDrawer: React.FC = () => {
 
                     {/* Target Service */}
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="estimate-service" className="block text-xs font-semibold text-slate-700 mb-1">
                         Target Service
                       </label>
                       <select
+                        id="estimate-service"
                         {...register('service')}
                         className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0066ff] focus:bg-white transition-all cursor-pointer"
                       >
@@ -249,10 +261,11 @@ export const PersistentEnquiryDrawer: React.FC = () => {
                     {/* Budget & Timeline Grid */}
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label htmlFor="estimate-budget" className="block text-xs font-semibold text-slate-700 mb-1">
                           Estimated Budget
                         </label>
                         <select
+                          id="estimate-budget"
                           {...register('budget')}
                           className="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0066ff] focus:bg-white transition-all cursor-pointer"
                         >
@@ -265,10 +278,11 @@ export const PersistentEnquiryDrawer: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label htmlFor="estimate-timeline" className="block text-xs font-semibold text-slate-700 mb-1">
                           Delivery Target
                         </label>
                         <select
+                          id="estimate-timeline"
                           {...register('timeline')}
                           className="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0066ff] focus:bg-white transition-all cursor-pointer"
                         >
@@ -282,12 +296,13 @@ export const PersistentEnquiryDrawer: React.FC = () => {
 
                     {/* Notes (Optional) */}
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="estimate-notes" className="block text-xs font-semibold text-slate-700 mb-1">
                         Requirements / Notes <span className="text-slate-400 font-normal">(Optional)</span>
                       </label>
                       <textarea
                         rows={2}
                         placeholder="Brief summary of requirements or system architecture..."
+                        id="estimate-notes"
                         {...register('notes')}
                         className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066ff] focus:bg-white transition-all resize-none"
                       />
@@ -301,7 +316,7 @@ export const PersistentEnquiryDrawer: React.FC = () => {
                       {isSubmitting ? (
                         <>
                           <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                          <span>Calculating Feasibility...</span>
+                          <span>Sending request...</span>
                         </>
                       ) : (
                         <>
@@ -310,6 +325,11 @@ export const PersistentEnquiryDrawer: React.FC = () => {
                         </>
                       )}
                     </button>
+                    {deliveryError && (
+                      <p role="alert" className="text-xs text-red-700">
+                        We could not send your request. Try again or email sales@asthasoftindia.com.
+                      </p>
+                    )}
                   </form>
                 )}
               </div>
@@ -318,11 +338,7 @@ export const PersistentEnquiryDrawer: React.FC = () => {
               <div className="p-4 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between shrink-0">
                 <span className="flex items-center gap-1.5 text-emerald-600 font-medium">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  NDA Protected · 100% Confidential
-                </span>
-                <span className="flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-[#0066ff]" />
-                  &lt;4h SDE Turnaround
+                  Request an NDA before sharing confidential details.
                 </span>
               </div>
             </motion.div>

@@ -1,3 +1,6 @@
+import homeServiceCatalog from '../data/homeServiceCatalog.json';
+import { customSoftwareFaqs } from '../data/customSoftwareFaqs';
+
 export interface SeoConfig {
   title: string;
   description: string;
@@ -149,38 +152,7 @@ export function getSeoConfig(rawPath: string): SeoConfig {
         'Custom Software Development Services',
         description,
         '/custom-software-development',
-        [
-          {
-            question: 'What Is Custom Software Development?',
-            answer:
-              'Custom software development is the process of designing, building, testing, and maintaining applications around your exact business rules, user roles, integrations, and security requirements instead of forcing your team to adapt to rigid off-the-shelf tools.',
-          },
-          {
-            question: 'Can You Integrate With Existing ERP or CRM?',
-            answer:
-              'Yes. We build REST and webhook integrations, scheduled data sync pipelines, and middleware connectors to link new custom modules with your existing ERP, CRM, accounting, payment, or inventory systems.',
-          },
-          {
-            question: 'Who Owns the Code and Data?',
-            answer:
-              'IP and source code ownership terms are defined in your contract. Under standard client-owned engagements, you receive repository access, source code, database schemas, and deployment documentation upon agreed milestone handover.',
-          },
-          {
-            question: 'How Long Does a Project Take?',
-            answer:
-              'Timelines depend on the number of user roles, integrations, data migration scope, and approval gates. A focused internal tool takes less time than a multi-module ERP or multi-tenant SaaS platform; we provide a phased schedule after scoping.',
-          },
-          {
-            question: 'Can You Build an MVP or Enterprise SaaS?',
-            answer:
-              'Yes. We build both focused MVPs to validate product-market fit and multi-tenant SaaS platforms with role-based access control, tenant isolation, billing integration, and audit logging.',
-          },
-          {
-            question: 'What Support Is Available After Launch?',
-            answer:
-              'We offer structured post-launch handover, bug-fix stabilization, cloud monitoring, security patching, and ongoing feature enhancement retainers tailored to your operational needs.',
-          },
-        ],
+        customSoftwareFaqs,
         'Custom Software Development'
       ),
     };
@@ -253,8 +225,9 @@ export function getSeoConfig(rawPath: string): SeoConfig {
   return {
     title: 'Custom Software & Mobile App Development | Asthasoft',
     description:
-      'CMMI Level 5 custom software and mobile app development in India for AI, FinTech, Cloud, Hotel PMS and Car Rental. Free quote!',
+      'Asthasoft develops custom software and mobile apps in India for hospitality, car rental, fintech and enterprise teams. Explore our work and discuss your project.',
     path: '/',
+    schema: homeServiceCatalog,
   };
 }
 

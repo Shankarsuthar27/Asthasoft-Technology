@@ -5,17 +5,6 @@ import { pathToFileURL } from 'node:url';
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const SSR_DIR = path.join(ROOT_DIR, 'dist-ssr');
-const SITE_URL = 'https://www.asthasoftindia.com';
-
-const ROUTES = [
-  '/',
-  '/custom-software-development',
-  '/mobile-app-development-company',
-  '/hotel-pms-software-development',
-  '/car-rental-software-development',
-  '/our-work',
-  '/contact',
-];
 
 function escapeHtmlAttr(value) {
   return String(value)
@@ -32,8 +21,8 @@ function escapeHtmlText(value) {
     .replace(/>/g, '&gt;');
 }
 
-function applyRouteHtml(template, routeHtml, seo) {
-  const url = `${SITE_URL}${seo.path}`;
+function applyRouteHtml(template, routeHtml, seo, siteUrl) {
+  const url = `${siteUrl}${seo.path}`;
   const safeTitle = escapeHtmlText(seo.title);
   const safeTitleAttr = escapeHtmlAttr(seo.title);
   const safeDescAttr = escapeHtmlAttr(seo.description);
@@ -72,13 +61,13 @@ function applyRouteHtml(template, routeHtml, seo) {
   );
 
   if (seo.schema) {
-    const schemaScript = `    <script id="route-schema" type="application/ld+json">${JSON.stringify(seo.schema)}</script>\n  </head>`;
+    const schemaScript = `    <script id="route-schema" type="application/ld+json">${JSON.stringify(seo.schema).replace(/</g, '\\u003c')}</script>\n  </head>`;
     output = output.replace(/<\/head>/i, schemaScript);
   }
 
   output = output.replace(
     '<div id="root"></div>',
-    `<div id="root">${routeHtml}</div>`
+    () => `<div id="root" data-route="${escapeHtmlAttr(seo.path)}">${routeHtml}</div>`
   );
 
   return output;
@@ -89,11 +78,15 @@ async function main() {
   const template = fs.readFileSync(templatePath, 'utf8');
 
   const ssrEntryPath = path.join(SSR_DIR, 'entry-server.js');
-  const { renderRoute } = await import(pathToFileURL(ssrEntryPath).href);
+  const { renderRoute, PRERENDER_ROUTES, SITE_URL } = await import(pathToFileURL(ssrEntryPath).href);
 
-  for (const route of ROUTES) {
+  for (const route of PRERENDER_ROUTES) {
     const { html, seo } = renderRoute(route);
-    const fullHtml = applyRouteHtml(template, html, seo);
+    const fullHtml = applyRouteHtml(template, html, seo, SITE_URL);
+    if (seo.path !== route || !fullHtml.includes(`data-route="${route}"`) ||
+        !fullHtml.includes(`<link rel="canonical" href="${SITE_URL}${route}"`)) {
+      throw new Error(`Missing prerendered content or canonical for ${route}`);
+    }
 
     if (route === '/') {
       fs.writeFileSync(templatePath, fullHtml, 'utf8');

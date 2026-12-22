@@ -47,15 +47,10 @@ export function App({ initialPath }: { initialPath?: string } = {}) {
   });
 
   React.useEffect(() => {
-    // Disable automatic browser scroll restoration so page transitions always start cleanly at top
-    if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-
     const handleLocationChange = () => {
       const p = window.location.pathname.replace(/\/$/, '') || '/';
       setCurrentPath(p);
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
 
     window.addEventListener('popstate', handleLocationChange);
@@ -66,13 +61,10 @@ export function App({ initialPath }: { initialPath?: string } = {}) {
     };
   }, []);
 
-  // Guarantee scroll to top whenever currentPath changes
+  // Preserve incoming section links when React takes over the static page.
   React.useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    const rafId = requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    });
-    return () => cancelAnimationFrame(rafId);
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
   }, [currentPath]);
 
   const handleOpenScopingModal = (source: string = 'General Portal CTA') => {
@@ -122,7 +114,7 @@ export function App({ initialPath }: { initialPath?: string } = {}) {
         mode="wait"
         initial={false}
         onExitComplete={() => {
-          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         }}
       >
         <motion.div
@@ -132,7 +124,7 @@ export function App({ initialPath }: { initialPath?: string } = {}) {
           exit={{ opacity: 0, y: -14 }}
           transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           onAnimationStart={() => {
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
           }}
         >
           {isContactPage ? (
@@ -153,7 +145,6 @@ export function App({ initialPath }: { initialPath?: string } = {}) {
           ) : isCustomSoftwarePage ? (
             <CustomSoftwareDevelopmentPage
               onOpenScopingModal={handleOpenScopingModal}
-              onOpenCallModal={handleOpenCallModal}
             />
           ) : isHotelPmsPage ? (
             <HotelPmsSoftwareDevelopmentPage
