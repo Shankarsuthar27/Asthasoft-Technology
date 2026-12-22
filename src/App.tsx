@@ -20,7 +20,7 @@ import { HotelPmsSoftwareDevelopmentPage } from './pages/HotelPmsSoftwareDevelop
 import { CarRentalSoftwareDevelopmentPage } from './pages/CarRentalSoftwareDevelopmentPage';
 import { ContactPage } from './pages/ContactPage';
 import { OurWorkPage } from './pages/OurWorkPage';
-import { applySeo } from './utils/seo';
+import { applySeo, getSeoConfig } from './utils/seo';
 // import { PageEntranceAnimation } from './components/ui/PageEntranceAnimation';
 
 // Conversion Funnels
@@ -29,7 +29,7 @@ import { PersistentEnquiryDrawer } from './components/funnels/PersistentEnquiryD
 import { ContextualCallModal } from './components/funnels/ContextualCallModal';
 import { StickyMobileContactBar } from './components/funnels/StickyMobileContactBar';
 
-export function App() {
+export function App({ initialPath }: { initialPath?: string } = {}) {
   const [isScopingModalOpen, setIsScopingModalOpen] = useState(false);
   const [scopingSource, setScopingSource] = useState('Portal Exploration');
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
@@ -37,6 +37,9 @@ export function App() {
   const [callContext, setCallContext] = useState('General Consultation');
 
   const [currentPath, setCurrentPath] = useState(() => {
+    if (initialPath) {
+      return initialPath.replace(/\/$/, '') || '/';
+    }
     if (typeof window !== 'undefined') {
       return window.location.pathname.replace(/\/$/, '') || '/';
     }
@@ -89,156 +92,8 @@ export function App() {
   const isContactPage = currentPath === '/contact';
   const isOurWorkPage = currentPath === '/our-work';
 
-  const buildServiceSchema = (
-    name: string,
-    description: string,
-    path: string,
-    faqs: Array<{ question: string; answer: string }>,
-    application?: { name: string; applicationCategory: string }
-  ) => ({
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Service',
-        '@id': `https://www.asthasoftindia.com${path}#service`,
-        name,
-        description,
-        url: `https://www.asthasoftindia.com${path}`,
-        provider: {
-          '@id': 'https://www.asthasoftindia.com/#organization',
-        },
-        areaServed: 'Worldwide',
-        serviceType: name,
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `https://www.asthasoftindia.com${path}#faq`,
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      },
-      ...(application
-        ? [{
-            '@type': 'SoftwareApplication',
-            '@id': `https://www.asthasoftindia.com${path}#software`,
-            name: application.name,
-            applicationCategory: application.applicationCategory,
-            operatingSystem: 'Web, iOS, Android',
-            description,
-            provider: {
-              '@id': 'https://www.asthasoftindia.com/#organization',
-            },
-          }]
-        : []),
-    ],
-  });
-
   React.useEffect(() => {
-    let title = 'Custom Software & Mobile App Development | Asthasoft';
-    let description = 'CMMI Level 5 custom software and mobile app development in India for AI, FinTech, Cloud, Hotel PMS and Car Rental. Free quote!';
-    let path = '/';
-    let schema: Record<string, unknown> | undefined;
-
-    if (currentPath === '/contact') {
-      title = 'Hire Dedicated Custom Software & Mobile App Developers | Asthasoft Technologies';
-      description = 'Schedule an enterprise scoping session with Asthasoft Technologies. Hire dedicated custom software developers, fintech specialists, and offshore mobile app engineering pods.';
-      path = '/contact';
-    } else if (currentPath === '/our-work') {
-      title = 'Our Work & Enterprise Case Studies | Car Rental ERP & Custom Software | Asthasoft';
-      description = 'Explore real-world software systems engineered by Asthasoft Technologies, featuring JSD Car Rental & Fleet Operations ERP, fintech platforms, and scalable web apps.';
-      path = '/our-work';
-    } else if (currentPath === '/mobile-app-development-company') {
-      title = 'Mobile App Development Company | Asthasoft';
-      description = 'Top-rated mobile app development company building iOS, Android, Flutter and React Native apps. 350+ apps delivered with full source code ownership.';
-      path = '/mobile-app-development-company';
-      schema = buildServiceSchema(
-        'Mobile App Development Services',
-        description,
-        path,
-        [
-          {
-            question: 'How long does it take to develop a custom mobile app?',
-            answer: 'A standard MVP typically takes 6 to 10 weeks, while comprehensive enterprise applications generally require 3 to 5 months.',
-          },
-          {
-            question: 'Which platform is better: native or cross-platform?',
-            answer: 'Native development is ideal for hardware-intensive apps, while Flutter or React Native can reduce time and cost when a shared codebase is suitable.',
-          },
-        ]
-      );
-    } else if (currentPath === '/custom-software-development') {
-      title = 'Custom Software Development Company in India | Asthasoft';
-      description = 'Partner with an ISO 27001 custom software company in India. Get bespoke enterprise apps, SaaS, cloud and AI engineering with 100% IP ownership.';
-      path = '/custom-software-development';
-      schema = buildServiceSchema(
-        'Custom Software Development Services',
-        description,
-        path,
-        [
-          {
-            question: 'What is custom software development?',
-            answer: 'Custom software development creates bespoke applications around your workflows, business rules, integrations, and security requirements.',
-          },
-          {
-            question: 'Who owns the source code?',
-            answer: 'You receive 100% intellectual property and source code ownership when the engagement is completed.',
-          },
-        ]
-      );
-    } else if (currentPath === '/hotel-pms-software-development') {
-      title = 'Hotel PMS Software Development Company | Asthasoft';
-      description = 'Build a scalable cloud Hotel PMS with booking engine, channel manager, housekeeping and billing automation. Custom hospitality software by Asthasoft.';
-      path = '/hotel-pms-software-development';
-      schema = buildServiceSchema(
-        'Hotel PMS Software Development',
-        description,
-        path,
-        [
-          {
-            question: 'Can you build a custom hotel PMS for multiple properties?',
-            answer: 'Yes. We design multi-property architectures with centralized inventory, role-based access, consolidated reporting, and property-level controls.',
-          },
-          {
-            question: 'Can the PMS integrate with OTAs and a direct booking engine?',
-            answer: 'Yes. We integrate channel managers, booking engines, payment gateways, and other hospitality APIs using secure interfaces.',
-          },
-        ],
-        {
-          name: 'AsthaPMS',
-          applicationCategory: 'BusinessApplication',
-        }
-      );
-    } else if (currentPath === '/car-rental-software-development') {
-      title = 'Car Rental Software Development | Asthasoft';
-      description = 'Custom car rental software and apps with GPS fleet tracking, self-drive booking, automated billing and driver apps. Get a free demo.';
-      path = '/car-rental-software-development';
-      schema = buildServiceSchema(
-        'Car Rental Software Development',
-        description,
-        path,
-        [
-          {
-            question: 'Can you build a white-label car rental app?',
-            answer: 'Yes. We build branded customer, driver, and operations apps with your workflows, pricing rules, payment providers, and deployment requirements.',
-          },
-          {
-            question: 'Can the software support GPS and live fleet tracking?',
-            answer: 'Yes. We integrate GPS providers and telematics APIs for live locations, trip history, geofences, alerts, and utilization reports.',
-          },
-        ],
-        {
-          name: 'Asthasoft Car Rental Platform',
-          applicationCategory: 'BusinessApplication',
-        }
-      );
-    }
-
-    applySeo({ title, description, path, schema });
+    applySeo(getSeoConfig(currentPath));
   }, [currentPath]);
 
   return (
@@ -265,6 +120,7 @@ export function App() {
       {/* Animated Route Views */}
       <AnimatePresence
         mode="wait"
+        initial={false}
         onExitComplete={() => {
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         }}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://asthasoftindia.com/sitemap.xml
+Sitemap: https://www.asthasoftindia.com/sitemap.xml

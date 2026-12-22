@@ -1,45 +1,32 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Code2,
-  Cpu,
-  Layers,
-  Cloud,
-  CheckCircle2,
   ArrowRight,
-  ShieldCheck,
-  TrendingUp,
-  Clock,
-  Users,
-  ChevronDown,
-  Sparkles,
-  Zap,
-  Server,
-  Database,
-  Smartphone,
-  BrainCircuit,
   Building2,
-  Stethoscope,
+  CheckCircle2,
+  ChevronDown,
+  Cloud,
+  Code2,
   CreditCard,
-  Truck,
-  ShoppingCart,
-  GraduationCap,
-  FileCode2,
+  Factory,
+  FileCheck2,
+  Layers,
   Lock,
-  Workflow,
-  HelpCircle,
   PhoneCall,
-  Terminal,
+  RefreshCw,
+  ShieldCheck,
+  Users,
+  Workflow,
 } from 'lucide-react';
 
 import { TechLogo } from '../components/ui/TechLogo';
+import { navigateTo } from '../utils/navigation';
 
 interface CustomSoftwareDevelopmentPageProps {
   onOpenScopingModal: (source?: string) => void;
   onOpenCallModal: (context?: string) => void;
 }
 
-// Tech Stack Categories and Items
 const TECH_STACK_CATEGORIES = [
   { id: 'frontend', name: 'Frontend' },
   { id: 'backend', name: 'Backend & APIs' },
@@ -66,7 +53,6 @@ const TECH_ITEMS = [
   { name: 'Google Cloud (GCP)', category: 'cloud', tag: 'Cloud Infrastructure' },
   { name: 'Docker', category: 'cloud', tag: 'Containerization' },
   { name: 'Kubernetes', category: 'cloud', tag: 'Container Orchestration' },
-  { name: 'Cloud CRM', category: 'cloud', tag: 'Enterprise CRM / ERP' },
   { name: 'Terraform', category: 'cloud', tag: 'Infrastructure as Code' },
   { name: 'CI/CD Pipelines', category: 'cloud', tag: 'Automated Delivery' },
   { name: 'PostgreSQL', category: 'database', tag: 'Relational DB' },
@@ -81,7 +67,168 @@ const TECH_ITEMS = [
   { name: 'PyTorch / TF', category: 'ai', tag: 'Deep Learning' },
   { name: 'LangChain / RAG', category: 'ai', tag: 'LLM Orchestration' },
   { name: 'OpenAI API', category: 'ai', tag: 'Generative Intelligence' },
-  { name: 'AI Chatbots', category: 'ai', tag: 'Autonomous Virtual Agents' },
+];
+
+const SERVICES = [
+  {
+    icon: Workflow,
+    title: 'Business Applications & Workflow Automation',
+    users: 'Operations teams, branch managers, finance staff, and field coordinators.',
+    features:
+      'Role-based dashboards, approval queues, document generation, notifications, and audit logs.',
+    deliverables:
+      'Requirements specification, UI prototype, production web application, and user handover guide.',
+    integrations: 'Email/SMS gateways, GST billing tools, accounting exports, and webhooks.',
+  },
+  {
+    icon: Layers,
+    title: 'Custom ERP and CRM Development',
+    users: 'Sales teams, inventory controllers, procurement, and multi-branch leadership.',
+    features:
+      'Lead-to-order pipelines, inventory tracking, vendor purchase orders, and consolidated reporting.',
+    deliverables:
+      'Normalized database schema, role permission matrix, data import scripts, and admin console.',
+    integrations: 'Existing ERP/CRM APIs, payment gateways, spreadsheet imports, and BI tools.',
+  },
+  {
+    icon: Code2,
+    title: 'SaaS Product & MVP Development',
+    users: 'Product founders, B2B SaaS teams, and multi-organization subscribers.',
+    features:
+      'Multi-tenant account isolation, subscription billing, onboarding flows, and usage analytics.',
+    deliverables:
+      'MVP release, tenant management backend, automated test suite, and deployment runbook.',
+    integrations: 'Payment processors, SSO/OAuth providers, transactional email, and analytics.',
+  },
+  {
+    icon: RefreshCw,
+    title: 'API Integration & Legacy Modernization',
+    users: 'Growing businesses outgrowing spreadsheets, monoliths, or disconnected tools.',
+    features:
+      'REST/webhook middleware, incremental module extraction, and structured database migration.',
+    deliverables:
+      'API contracts, migration validation checklist, backward-compatible endpoints, and staging tests.',
+    integrations: 'Legacy SQL databases, third-party logistics, banking APIs, and internal tools.',
+  },
+  {
+    icon: Cloud,
+    title: 'Cloud, AI and Ongoing Support',
+    users: 'Engineering and operations teams needing reliable hosting and post-launch care.',
+    features:
+      'Containerized cloud setup, CI/CD pipelines, AI document/search helpers, and monitoring.',
+    deliverables:
+      'Infrastructure configuration, automated backups, monitoring alerts, and support runbooks.',
+    integrations: 'AWS/GCP services, LLM APIs with retrieval guardrails, and logging platforms.',
+  },
+];
+
+const INDUSTRY_SOLUTIONS = [
+  {
+    icon: Building2,
+    title: 'Hospitality and Hotel Operations',
+    pain: 'Disconnected front-desk spreadsheets, OTA overbookings, and manual GST invoicing.',
+    workflow:
+      'Illustrative workflow: Reservation -> Room Allocation -> Housekeeping & Folio Billing -> Daily Audit Reporting.',
+    roles: 'Front desk, housekeeping, night auditor, revenue manager, and property owner.',
+    integrations: 'Channel managers, direct booking engine, payment gateway, and accounting export.',
+    linkHref: '/hotel-pms-software-development',
+    linkLabel: 'Explore Hotel PMS software development',
+  },
+  {
+    icon: CreditCard,
+    title: 'Fintech and Payment Workflows',
+    pain: 'Manual payout reconciliation, missing exception alerts, and fragmented audit trails.',
+    workflow:
+      'Illustrative workflow: Payment Initiation -> Status Webhook -> Ledger Reconciliation -> Exception Review & Audit Trail.',
+    roles: 'Operations analysts, compliance reviewers, finance controllers, and merchant admins.',
+    integrations: 'UPI/card gateways, bank settlement files, KYC verification APIs, and OTP alerts.',
+    linkHref: '/our-work',
+    linkLabel: 'See shipped fintech & messaging systems',
+  },
+  {
+    icon: Factory,
+    title: 'Manufacturing and Small Business Automation',
+    pain: 'Delayed job-card tracking, stock mismatches across stores, and informal approvals.',
+    workflow:
+      'Illustrative workflow: Sales Order -> Work Order & BOM Check -> Inventory Allocation -> QA Approval & Dispatch.',
+    roles: 'Plant supervisor, storekeeper, purchase officer, quality inspector, and management.',
+    integrations: 'Barcode/QR scanners, tally/accounting exports, vendor portals, and fleet dispatch.',
+    linkHref: '/car-rental-software-development',
+    linkLabel: 'See fleet & operations ERP work',
+  },
+];
+
+const DECISION_TABLE_ROWS = [
+  {
+    factor: 'Initial cost',
+    custom: 'Depends on scope, integrations, and engineering effort',
+    offTheShelf: 'Often lower upfront subscription cost to start',
+  },
+  {
+    factor: 'Workflow fit',
+    custom: 'Tailored business rules, user roles, and approvals',
+    offTheShelf: 'Limited to vendor configuration and add-ons',
+  },
+  {
+    factor: 'Launch time',
+    custom: 'Requires discovery, design, build, and QA phases',
+    offTheShelf: 'May be quicker for standard, out-of-the-box processes',
+  },
+  {
+    factor: 'Ownership',
+    custom: 'Defined by contract IP and source-code handover terms',
+    offTheShelf: 'Usually licensed access tied to vendor platform',
+  },
+  {
+    factor: 'Ongoing cost',
+    custom: 'Cloud hosting, maintenance, and planned enhancements',
+    offTheShelf: 'Per-seat subscriptions, tier upgrades, and add-on fees',
+  },
+];
+
+const COST_SCOPE_ROWS = [
+  {
+    projectType: 'Focused internal tool',
+    scopeExample: 'One core workflow, role-based dashboard, and structured reporting',
+    drivers: 'Number of data sources, user roles, approval rules, and export formats',
+  },
+  {
+    projectType: 'Multi-module business system',
+    scopeExample: 'Custom CRM/ERP modules, inventory, billing, and role permissions',
+    drivers: 'Module count, third-party API integrations, legacy data migration, and QA',
+  },
+  {
+    projectType: 'SaaS / enterprise platform',
+    scopeExample: 'Multi-tenant isolation, subscription billing, SSO, and audit logs',
+    drivers: 'Security controls, concurrency/scale targets, architecture, and uptime needs',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'What Is Custom Software Development?',
+    a: 'Custom software development is the process of designing, building, testing, and maintaining applications around your exact business rules, user roles, integrations, and security requirements instead of forcing your team to adapt to rigid off-the-shelf tools.',
+  },
+  {
+    q: 'Can You Integrate With Existing ERP or CRM?',
+    a: 'Yes. We build REST and webhook integrations, scheduled data sync pipelines, and middleware connectors to link new custom modules with your existing ERP, CRM, accounting, payment, or inventory systems.',
+  },
+  {
+    q: 'Who Owns the Code and Data?',
+    a: 'IP and source code ownership terms are defined in your contract. Under standard client-owned engagements, you receive repository access, source code, database schemas, and deployment documentation upon agreed milestone handover.',
+  },
+  {
+    q: 'How Long Does a Project Take?',
+    a: 'Timelines depend on the number of user roles, integrations, data migration scope, and approval gates. A focused internal tool takes less time than a multi-module ERP or multi-tenant SaaS platform; we provide a phased schedule after scoping.',
+  },
+  {
+    q: 'Can You Build an MVP or Enterprise SaaS?',
+    a: 'Yes. We build both focused MVPs to validate product-market fit and multi-tenant SaaS platforms with role-based access control, tenant isolation, billing integration, and audit logging.',
+  },
+  {
+    q: 'What Support Is Available After Launch?',
+    a: 'We offer structured post-launch handover, bug-fix stabilization, cloud monitoring, security patching, and ongoing feature enhancement retainers tailored to your operational needs.',
+  },
 ];
 
 export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPageProps> = ({
@@ -99,1104 +246,728 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
+  const handleRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    navigateTo(path);
+  };
+
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800 font-body selection:bg-[#0066ff] selection:text-white">
-      {/* ------------------------------------------------------------- */}
-      {/* 1. HERO SECTION matching uploaded screenshot */}
-      {/* ------------------------------------------------------------- */}
+      {/* 1. HERO SECTION */}
       <section className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden bg-gradient-to-b from-[#eef4ff] via-[#f8fafc] to-[#ffffff] border-b border-slate-200/60">
-        {/* Ambient background glows */}
         <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-10 w-[380px] h-[380px] bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Headlines, Trust points & CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="lg:col-span-7 space-y-6"
-            >
-              {/* Badge */}
+            {/* Left Column */}
+            <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#0066ff] text-xs sm:text-sm font-semibold tracking-wide">
-                <Sparkles className="w-3.5 h-3.5 text-[#0066ff]" />
-                <span>AI-POWERED SOFTWARE SOLUTIONS</span>
+                <span>INDIA-BASED CUSTOM SOFTWARE ENGINEERING</span>
               </div>
 
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black tracking-tight text-slate-900 leading-[1.12]">
-                <span className="text-[#0066ff]">AI-Powered</span> Custom Software Development Services
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-black tracking-tight text-slate-900 leading-[1.12]">
+                Custom Software Development Company in India
               </h1>
 
-              {/* Description */}
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-                We engineer mission-critical, bespoke software architectures and intelligent AI-driven systems.
-                From legacy modernization to high-throughput cloud platforms, we empower forward-thinking enterprises
-                to outperform market competition with zero tech debt.
+                Asthasoft develops custom software around the way your business works. We help companies plan and
+                build business applications, workflow automation, enterprise platforms and SaaS products that
+                connect with existing systems. From requirement discovery and design to development, testing and
+                deployment, our team works with you to define the right scope, integrations and support needs.
+                Share your requirements to discuss a practical development roadmap and project estimate.
               </p>
 
-              {/* Key Trust Pillars */}
               <div className="space-y-2.5 pt-1">
                 <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Trusted by Fortune 500 companies & venture-backed scaleups globally</span>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Clear deliverables, acceptance gates, and repository handover terms</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>100% Intellectual Property (IP) ownership and source code handover</span>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Business applications, ERP/CRM modules, SaaS MVPs, and API integrations</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Zero vendor lock-in with open, cloud-native microservice architecture</span>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>India-based engineering team with timezone overlap for global delivery</span>
                 </div>
               </div>
 
-              {/* CTAs */}
               <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <button
                   type="button"
                   onClick={() => onOpenScopingModal('Custom Software Hero')}
-                  className="px-8 py-4 rounded-xl bg-[#0066ff] hover:bg-[#0052cc] text-white font-semibold text-base shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2.5 transition-all active:scale-98 cursor-pointer"
+                  className="px-8 py-4 rounded-xl bg-[#0066ff] hover:bg-[#0052cc] text-white font-semibold text-base shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                 >
-                  <span>Let's Discuss Your Project</span>
+                  <span>Request a Project Scope &amp; Estimate</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => onOpenCallModal('Custom Software Discovery')}
-                  className="px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-base shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                <a
+                  href="#software-solutions"
+                  className="px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-base shadow-xs flex items-center justify-center gap-2 transition-all"
                 >
-                  <PhoneCall className="w-4 h-4 text-[#0066ff]" />
-                  <span>Schedule Rapid Call</span>
-                </button>
+                  <span>Explore Our Software Solutions</span>
+                  <ArrowRight className="w-4 h-4 text-[#0066ff]" />
+                </a>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Right Column: 3D Layered Glass Tech Graphic with Floating SLA Pill */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="lg:col-span-5 relative flex justify-center"
-            >
+            {/* Right Column: Visual */}
+            <div className="lg:col-span-5 relative flex justify-center">
               <div className="relative w-full max-w-[480px]">
-                {/* Visual Card Container */}
                 <div className="relative rounded-3xl overflow-hidden bg-white p-3 shadow-2xl shadow-blue-500/10 border border-slate-200/80">
                   <img
                     src="/custom_software_hero.jpg"
-                    alt="Layered Glass Enterprise Software Architecture"
+                    alt="Asthasoft custom software architecture and modular system layers"
                     className="w-full h-auto object-cover rounded-2xl"
                   />
 
-                  {/* Floating Metric Card matching reference with floating animation */}
-                  <motion.div
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-xl border border-slate-200/90 flex items-center gap-3.5"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066ff] font-black text-lg">
-                      <ShieldCheck className="w-5 h-5 text-[#0066ff]" />
+                  <div className="mt-3 sm:mt-0 sm:absolute sm:bottom-6 sm:left-6 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-xl border border-slate-200/90 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066ff]">
+                      <FileCheck2 className="w-5 h-5 text-[#0066ff]" />
                     </div>
                     <div>
-                      <div className="text-2xl font-black text-slate-900 leading-none">
-                        99.9%
+                      <div className="text-sm font-extrabold text-slate-900 leading-tight">
+                        SRS, Repo &amp; Runbook Handover
                       </div>
-                      <div className="text-xs font-semibold text-slate-500 mt-0.5">
-                        Platform Reliability & Uptime SLA
+                      <div className="text-xs font-medium text-slate-600 mt-0.5">
+                        Milestone-based delivery with clear acceptance criteria
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
-
-                {/* Ambient glow behind card */}
                 <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-3xl blur-xl -z-10" />
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------- */}
-      {/* 2. TRUSTED BY CLIENTS / ACCREDITATIONS TICKER */}
-      {/* ------------------------------------------------------------- */}
-      <div className="bg-white py-6 border-b border-slate-200/70">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
-            Trusted by Industry Leaders & Enterprise Innovators Across 25+ Countries
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12 opacity-85 text-xs sm:text-sm font-bold text-slate-600">
-            <span className="flex items-center gap-1.5 py-1 px-3 rounded-lg bg-slate-50 border border-slate-200">
-              🏆 CMMI Level 5 Certified
-            </span>
-            <span className="flex items-center gap-1.5 py-1 px-3 rounded-lg bg-slate-50 border border-slate-200">
-              🔒 ISO 27001 Security Standard
-            </span>
-            <span className="flex items-center gap-1.5 py-1 px-3 rounded-lg bg-slate-50 border border-slate-200">
-              ☁️ AWS Advanced Tier Partner
-            </span>
-            <span className="flex items-center gap-1.5 py-1 px-3 rounded-lg bg-slate-50 border border-slate-200">
-              🔷 Microsoft Gold Partner
-            </span>
-            <span className="flex items-center gap-1.5 py-1 px-3 rounded-lg bg-slate-50 border border-slate-200">
-              ⭐ 500+ Enterprise Deployments
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 3. FULL-CYCLE SERVICES SECTION matching screenshot */}
-      {/* ------------------------------------------------------------- */}
-      <section className="py-16 sm:py-24 bg-[#f8fafc]">
+      {/* 2. SERVICES TAXONOMY */}
+      <section id="software-solutions" className="py-16 sm:py-24 bg-[#f8fafc]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7 space-y-3">
               <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
-                WHAT WE DO
+                SERVICE TAXONOMY
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Explore Our Full-Cycle AI & Custom Software Development Services
+                Custom Software Development Services We Offer
               </h2>
             </div>
             <div className="lg:col-span-5">
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                We engineer scalable, secure, and resilient software products tailored to solve your unique business
-                challenges, modernize workflows, and accelerate market expansion.
+                Each engagement is scoped around real users, measurable workflows, concrete deliverables, and
+                clean integrations with your existing systems.
               </p>
             </div>
           </div>
 
-          {/* Service Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Card 1 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all group"
-            >
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                <Code2 className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2.5">
-                Software Consulting
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                Strategic technical discovery, architectural blueprints, legacy code audits, and technology stack selection designed to maximize ROI and eliminate development risks.
-              </p>
-              <div className="text-xs font-semibold text-[#0066ff] flex items-center gap-1 group-hover:gap-2 transition-all">
-                <span>Explore consulting</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-
-            {/* Card 2 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all group"
-            >
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                <Workflow className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2.5">
-                Custom Software Development
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                Bespoke enterprise applications, scalable SaaS platforms, automated workflow engines, and distributed microservices built for extreme reliability and high traffic.
-              </p>
-              <div className="text-xs font-semibold text-[#0066ff] flex items-center gap-1 group-hover:gap-2 transition-all">
-                <span>Explore custom engineering</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-
-            {/* Card 3 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.16 }}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all group"
-            >
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                <Cpu className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2.5">
-                Enterprise App Modernization
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                Migrate legacy monoliths into cloud-native microservices, decouple outdated database schemas, and optimize core business systems for modern speed and scalability.
-              </p>
-              <div className="text-xs font-semibold text-[#0066ff] flex items-center gap-1 group-hover:gap-2 transition-all">
-                <span>Explore modernization</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-
-            {/* Card 4 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.24 }}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all group"
-            >
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                <Cloud className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2.5">
-                Robust Cloud Architecture
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                High-availability cloud engineering on AWS, Azure, and GCP. Serverless backends, Docker containers, Kubernetes orchestration, and automated CI/CD pipelines.
-              </p>
-              <div className="text-xs font-semibold text-[#0066ff] flex items-center gap-1 group-hover:gap-2 transition-all">
-                <span>Explore cloud architecture</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-
-            {/* Card 5 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.32 }}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all group md:col-span-2 lg:col-span-2"
-            >
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <BrainCircuit className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-1.5">
-                    AI & Machine Learning Integration
-                  </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed mb-3">
-                    Empower your custom software with autonomous AI agents, retrieval-augmented generation (RAG), fine-tuned LLMs, predictive intelligence, and automated document processing.
-                  </p>
-                  <div className="text-xs font-semibold text-[#0066ff] flex items-center gap-1 group-hover:gap-2 transition-all">
-                    <span>Explore AI integration</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+            {SERVICES.map((service, idx) => {
+              const Icon = service.icon;
+              return (
+                <div
+                  key={service.title}
+                  className={`bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between ${
+                    idx === 4 ? 'md:col-span-2 lg:col-span-2' : ''
+                  }`}
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center mb-5">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
+                    <dl className="space-y-2 text-sm text-slate-600">
+                      <div>
+                        <dt className="font-semibold text-slate-800 inline">Users: </dt>
+                        <dd className="inline">{service.users}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-800 inline">Features: </dt>
+                        <dd className="inline">{service.features}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-800 inline">Deliverables: </dt>
+                        <dd className="inline">{service.deliverables}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-800 inline">Integrations: </dt>
+                        <dd className="inline">{service.integrations}</dd>
+                      </div>
+                    </dl>
                   </div>
                 </div>
-              </div>
-            </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------- */}
-      {/* 4. METHODOLOGY & PROCESS SECTION (Dark Navy Theme) */}
-      {/* ------------------------------------------------------------- */}
-      <section className="py-16 sm:py-24 bg-[#0c1222] text-white relative overflow-hidden">
-        {/* Subtle radial glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-blue-600/10 blur-[120px] pointer-events-none" />
-
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <div className="inline-block text-xs font-bold tracking-widest text-[#0066ff] uppercase bg-blue-950/60 px-3 py-1 rounded-full border border-blue-800/40">
-              OUR PROCESS
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight leading-tight">
-              Here's How We Tailor Software Solutions For Hyperautomated User Experience
-            </h2>
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-              Our 6-phase engineering lifecycle eliminates guesswork, aligns technical execution with business KPIs,
-              and guarantees predictability across every deployment sprint.
-            </p>
-          </div>
-
-          {/* 6 Step Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Step 1 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              whileHover={{ y: -6 }}
-              className="bg-[#131b2e] border border-slate-700/50 rounded-2xl p-6 hover:border-blue-500/60 transition-all group"
-            >
-              <div className="text-3xl font-black text-[#0066ff] mb-4">01</div>
-              <h3 className="text-lg font-bold text-white mb-2">
-                Discovery & Requirement Analysis
-              </h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                We conduct deep architectural scoping, map end-user journeys, gather business logic constraints, and create precise Software Requirement Specifications (SRS).
-              </p>
-            </motion.div>
-
-            {/* Step 2 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              whileHover={{ y: -6 }}
-              className="bg-[#131b2e] border border-slate-700/50 rounded-2xl p-6 hover:border-blue-500/60 transition-all group"
-            >
-              <div className="text-3xl font-black text-[#0066ff] mb-4">02</div>
-              <h3 className="text-lg font-bold text-white mb-2">
-                Architecture & System Planning
-              </h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Design modular, fault-tolerant microservice topologies, database schema normalization, security compliance matrices, and third-party API integration maps.
-              </p>
-            </motion.div>
-
-            {/* Step 3 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.16 }}
-              whileHover={{ y: -6 }}
-              className="bg-[#131b2e] border border-slate-700/50 rounded-2xl p-6 hover:border-blue-500/60 transition-all group"
-            >
-              <div className="text-3xl font-black text-[#0066ff] mb-4">03</div>
-              <h3 className="text-lg font-bold text-white mb-2">
-                UI/UX Prototyping
-              </h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Craft human-centric design tokens, wireframes, and clickable interactive Figma prototypes validated with usability testing before any production code is committed.
-              </p>
-            </motion.div>
-
-            {/* Step 4 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.24 }}
-              whileHover={{ y: -6 }}
-              className="bg-[#131b2e] border border-slate-700/50 rounded-2xl p-6 hover:border-blue-500/60 transition-all group"
-            >
-              <div className="text-3xl font-black text-[#0066ff] mb-4">04</div>
-              <h3 className="text-lg font-bold text-white mb-2">
-                Agile Sprints & Development
-              </h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Rapid two-week agile sprint cadences following clean-code standards (SOLID, DRY), peer code reviews, continuous automated integration, and bi-weekly client demos.
-              </p>
-            </motion.div>
-
-            {/* Step 5 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.32 }}
-              whileHover={{ y: -6 }}
-              className="bg-[#131b2e] border border-slate-700/50 rounded-2xl p-6 hover:border-blue-500/60 transition-all group"
-            >
-              <div className="text-3xl font-black text-[#0066ff] mb-4">05</div>
-              <h3 className="text-lg font-bold text-white mb-2">
-                Testing & Quality Assurance
-              </h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Multi-layer testing: unit, integration, automated regression, stress load testing, and rigorous penetration assessments to guarantee a zero-defect production release.
-              </p>
-            </motion.div>
-
-            {/* Step 6 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.4 }}
-              whileHover={{ y: -6 }}
-              className="bg-[#131b2e] border border-slate-700/50 rounded-2xl p-6 hover:border-blue-500/60 transition-all group"
-            >
-              <div className="text-3xl font-black text-[#0066ff] mb-4">06</div>
-              <h3 className="text-lg font-bold text-white mb-2">
-                Deployment & Hypercare Support
-              </h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Zero-downtime blue/green deployments, full CI/CD automation, comprehensive technical documentation handover, and 90-day dedicated hypercare support.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 5. VALUE PROPOSITION / OPERATIONAL EFFICIENCY */}
-      {/* ------------------------------------------------------------- */}
-      <section className="py-16 sm:py-24 bg-white">
+      {/* 3. INDUSTRY-SPECIFIC SOLUTIONS & WORKFLOWS */}
+      <section className="py-16 sm:py-24 bg-white border-y border-slate-200/70">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Column: Heading & Value Points */}
-            <motion.div
-              whileInView={{ opacity: 1, x: 0 }}
-              initial={{ opacity: 0, x: -24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55 }}
-              className="lg:col-span-6 space-y-6"
-            >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+            <div className="lg:col-span-7 space-y-3">
               <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
-                WHY CHOOSE US
+                INDUSTRY WORKFLOWS
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                When You Choose Custom Software Development with Us, You Choose Operational Efficiency
+                Custom Software Solutions for Your Industry
               </h2>
+            </div>
+            <div className="lg:col-span-5">
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                Off-the-shelf software forces your enterprise into rigid, inefficient processes.
-                Our custom software is built strictly around your proprietary workflows, driving seamless automation,
-                slashing manual overhead, and providing 10x scalability.
+                We map operational bottlenecks into clear user roles, module boundaries, and integration points.
+                The workflow sequences below are illustrative examples; see our{' '}
+                <a
+                  href="/our-work"
+                  onClick={(e) => handleRouteClick(e, '/our-work')}
+                  className="text-[#0066ff] font-semibold hover:underline"
+                >
+                  published case studies
+                </a>{' '}
+                for shipped client and product systems.
               </p>
+            </div>
+          </div>
 
-              <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-blue-50 text-[#0066ff] flex items-center justify-center shrink-0 mt-0.5">
-                    <Zap className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-base font-bold text-slate-900">
-                      Efficiency-Driven Architecture
-                    </h4>
-                    <p className="text-slate-500 text-xs sm:text-sm leading-relaxed mt-0.5">
-                      Streamlined codebases and automated data pipelines designed to eliminate friction and bottlenecks across business departments.
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {INDUSTRY_SOLUTIONS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl bg-[#0c1222] text-white p-7 border border-slate-800 shadow-md flex flex-col justify-between"
+                >
+                  <div className="space-y-4">
+                    <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center border border-blue-500/20">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white">{item.title}</h3>
+                    <p className="text-slate-300 text-sm leading-relaxed">
+                      <strong className="text-white">Operational pain:</strong> {item.pain}
+                    </p>
+                    <p className="text-blue-200 text-xs sm:text-sm leading-relaxed bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+                      {item.workflow}
+                    </p>
+                    <p className="text-slate-400 text-xs leading-relaxed">
+                      <strong className="text-slate-200">User roles:</strong> {item.roles}
+                    </p>
+                    <p className="text-slate-400 text-xs leading-relaxed">
+                      <strong className="text-slate-200">Integrations:</strong> {item.integrations}
                     </p>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-blue-50 text-[#0066ff] flex items-center justify-center shrink-0 mt-0.5">
-                    <Lock className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-base font-bold text-slate-900">
-                      100% Code & IP Ownership
-                    </h4>
-                    <p className="text-slate-500 text-xs sm:text-sm leading-relaxed mt-0.5">
-                      You own every single line of code, patentable algorithm, and data asset with zero ongoing royalties or vendor lock-in.
-                    </p>
+                  <div className="pt-5 mt-5 border-t border-slate-800">
+                    <a
+                      href={item.linkHref}
+                      onClick={(e) => handleRouteClick(e, item.linkHref)}
+                      className="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1.5"
+                    >
+                      <span>{item.linkLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
-              </div>
-            </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-            {/* Right Column: 2x2 Stat Cards Grid matching screenshot */}
-            <div className="lg:col-span-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <motion.div
-                  whileInView={{ opacity: 1, y: 0 }}
-                  initial={{ opacity: 0, y: 20 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45 }}
-                  whileHover={{ y: -5 }}
-                  className="bg-[#f8fafc] border border-slate-200/90 rounded-2xl p-6 shadow-xs hover:shadow-md hover:border-blue-300 transition-all"
-                >
-                  <div className="text-2xl sm:text-3xl font-black text-[#0066ff] mb-1.5">
-                    40%+
-                  </div>
-                  <div className="text-sm font-bold text-slate-900 mb-1">
-                    Faster Time-to-Market
-                  </div>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Accelerated product launches utilizing pre-tested modular components and automated CI/CD.
-                  </p>
-                </motion.div>
+      {/* 4. ENTERPRISE SOFTWARE & SAAS ENGINEERING */}
+      <section className="py-16 sm:py-24 bg-[#f8fafc]">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-12 space-y-3">
+            <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
+              ENTERPRISE &amp; SAAS ARCHITECTURE
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Enterprise Software Development and SaaS Engineering
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Built for procurement, engineering, and security reviewers who need concrete architecture
+              standards and explicit handover criteria.
+            </p>
+          </div>
 
-                <motion.div
-                  whileInView={{ opacity: 1, y: 0 }}
-                  initial={{ opacity: 0, y: 20 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: 0.1 }}
-                  whileHover={{ y: -5 }}
-                  className="bg-[#f8fafc] border border-slate-200/90 rounded-2xl p-6 shadow-xs hover:shadow-md hover:border-blue-300 transition-all"
-                >
-                  <div className="text-2xl sm:text-3xl font-black text-[#0066ff] mb-1.5">
-                    99.9%
-                  </div>
-                  <div className="text-sm font-bold text-slate-900 mb-1">
-                    Platform Uptime SLA
-                  </div>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Fault-tolerant multi-zone cloud engineering with automated disaster recovery protocols.
-                  </p>
-                </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs space-y-3">
+              <h3 className="text-xl font-bold text-slate-900">
+                Enterprise Applications and Modernization
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                We replace brittle spreadsheets and legacy monoliths incrementally using documented API
+                contracts, staged data migration scripts, and parallel-run validation so daily operations stay
+                uninterrupted during cutover.
+              </p>
+            </div>
 
-                <motion.div
-                  whileInView={{ opacity: 1, y: 0 }}
-                  initial={{ opacity: 0, y: 20 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: 0.2 }}
-                  whileHover={{ y: -5 }}
-                  className="bg-[#f8fafc] border border-slate-200/90 rounded-2xl p-6 shadow-xs hover:shadow-md hover:border-blue-300 transition-all"
-                >
-                  <div className="text-2xl sm:text-3xl font-black text-[#0066ff] mb-1.5">
-                    60%
-                  </div>
-                  <div className="text-sm font-bold text-slate-900 mb-1">
-                    Reduction in TCO
-                  </div>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Eliminate recurring third-party seat licensing and legacy infrastructure bloat permanently.
-                  </p>
-                </motion.div>
+            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs space-y-3">
+              <h3 className="text-xl font-bold text-slate-900">
+                Multi-tenant SaaS and Product Engineering
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                We implement strict tenant isolation at the data and auth layer, configurable role permissions,
+                subscription billing hooks, and modular feature flags so your product scales cleanly across
+                customer accounts.
+              </p>
+            </div>
 
-                <motion.div
-                  whileInView={{ opacity: 1, y: 0 }}
-                  initial={{ opacity: 0, y: 20 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: 0.3 }}
-                  whileHover={{ y: -5 }}
-                  className="bg-[#f8fafc] border border-slate-200/90 rounded-2xl p-6 shadow-xs hover:shadow-md hover:border-blue-300 transition-all"
-                >
-                  <div className="text-2xl sm:text-3xl font-black text-[#0066ff] mb-1.5">
-                    24/7
-                  </div>
-                  <div className="text-sm font-bold text-slate-900 mb-1">
-                    Dedicated Support Pods
-                  </div>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Continuous monitoring, proactive security patches, and instant incident resolution.
-                  </p>
-                </motion.div>
-              </div>
+            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs space-y-3">
+              <h3 className="text-xl font-bold text-slate-900">
+                Security, Scalability and Integration
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Engineering includes SSO and RBAC enforcement, input validation, audit trails, automated
+                database backups, load and recovery testing, and a formal handover checklist covering
+                repositories, environment configs, and runbooks.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------- */}
-      {/* 6. TECHNOLOGY STACK SECTION matching screenshot */}
-      {/* ------------------------------------------------------------- */}
-      <section className="py-16 sm:py-24 bg-[#f1f5f9]/70 border-y border-slate-200/70">
+      {/* 5. CUSTOM SOFTWARE VS OFF-THE-SHELF SOFTWARE */}
+      <section className="py-16 sm:py-24 bg-white border-y border-slate-200/70">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <div className="max-w-3xl mb-10 space-y-3">
             <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
-              OUR TECH STACK
+              BUYING GUIDE
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              We Follow A Powerful, Standard, & Reliable Technology Stack for Future-Proof Solutions
+              Custom Software vs Off-the-Shelf Software
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              We architect custom platforms on battle-tested, high-performance modern frameworks with active developer ecosystems and rock-solid enterprise LTS support.
+              Custom software is not automatically cheaper or faster than packaged tools. Many businesses use a
+              hybrid approach—keeping standard accounting or email off-the-shelf while building custom software
+              for core differentiators.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column: Vertical Category Tabs */}
-            <div className="lg:col-span-4 bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-1.5">
-              {TECH_STACK_CATEGORIES.map((cat) => {
-                const isActive = selectedTechCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setSelectedTechCategory(cat.id)}
-                    className={`w-full text-left px-4 py-3 rounded-xl font-semibold text-sm transition-all flex items-center justify-between cursor-pointer ${
-                      isActive
-                        ? 'bg-[#0066ff] text-white shadow-sm'
-                        : 'text-slate-700 hover:bg-slate-100'
-                    }`}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            <div className="rounded-2xl bg-[#f8fafc] border border-slate-200 p-7 space-y-3">
+              <h3 className="text-xl font-bold text-slate-900">When a Custom Build Makes Sense</h3>
+              <ul className="space-y-2 text-sm text-slate-600 list-disc pl-5">
+                <li>Your pricing, approval, or dispatch rules do not fit packaged tools without workarounds.</li>
+                <li>You need multiple internal systems and external APIs unified into one operational view.</li>
+                <li>Per-user licensing fees grow faster than your team’s usage of the tool.</li>
+                <li>You are building a proprietary SaaS product or customer-facing portal.</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-[#f8fafc] border border-slate-200 p-7 space-y-3">
+              <h3 className="text-xl font-bold text-slate-900">
+                When an Existing Product Is the Better Choice
+              </h3>
+              <ul className="space-y-2 text-sm text-slate-600 list-disc pl-5">
+                <li>Your workflow matches standard accounting, HR payroll, or helpdesk templates.</li>
+                <li>You need a tool live within days and can adapt internal processes to fit it.</li>
+                <li>You prefer zero responsibility for hosting, upgrades, or ongoing engineering.</li>
+                <li>A low-cost SaaS tool plus a small API integration solves 90% of the bottleneck.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
+            <table className="w-full text-left border-collapse bg-white text-sm">
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th className="py-3.5 px-5 font-bold">Factor</th>
+                  <th className="py-3.5 px-5 font-bold">Custom build</th>
+                  <th className="py-3.5 px-5 font-bold">Off-the-shelf</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {DECISION_TABLE_ROWS.map((row) => (
+                  <tr key={row.factor} className="hover:bg-slate-50/70">
+                    <td className="py-3.5 px-5 font-semibold text-slate-900">{row.factor}</td>
+                    <td className="py-3.5 px-5 text-slate-700">{row.custom}</td>
+                    <td className="py-3.5 px-5 text-slate-600">{row.offTheShelf}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. DEVELOPMENT PROCESS & DELIVERABLE ARTIFACTS */}
+      <section className="py-16 sm:py-24 bg-[#0c1222] text-white">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-12 space-y-3">
+            <div className="inline-block text-xs font-bold tracking-widest text-blue-400 uppercase bg-blue-950/60 px-3 py-1 rounded-full border border-blue-800/40">
+              DELIVERY TRANSPARENCY
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Our Custom Software Development Process
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Each stage ends with concrete artifacts and approval gates so you always know what happens next.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-[#131b2e] border border-slate-700/60 rounded-2xl p-6 space-y-3">
+              <div className="text-2xl font-black text-[#0066ff]">01</div>
+              <h3 className="text-lg font-bold text-white">Discovery and Scope</h3>
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Map user roles, business rules, and third-party APIs.{' '}
+                <strong className="text-white">Artifacts:</strong> Software Requirement Specification (SRS),
+                integration list, and milestone plan.
+              </p>
+            </div>
+
+            <div className="bg-[#131b2e] border border-slate-700/60 rounded-2xl p-6 space-y-3">
+              <div className="text-2xl font-black text-[#0066ff]">02</div>
+              <h3 className="text-lg font-bold text-white">Architecture and Prototyping</h3>
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Validate screen flows and data models before full engineering.{' '}
+                <strong className="text-white">Artifacts:</strong> Clickable UI prototype, database schema,
+                and API contract draft.
+              </p>
+            </div>
+
+            <div className="bg-[#131b2e] border border-slate-700/60 rounded-2xl p-6 space-y-3">
+              <div className="text-2xl font-black text-[#0066ff]">03</div>
+              <h3 className="text-lg font-bold text-white">Development and Demos</h3>
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Iterative two-week sprints on staging with regular walkthroughs.{' '}
+                <strong className="text-white">Artifacts:</strong> Staging builds, sprint acceptance notes,
+                and Git repository commits.
+              </p>
+            </div>
+
+            <div className="bg-[#131b2e] border border-slate-700/60 rounded-2xl p-6 space-y-3">
+              <div className="text-2xl font-black text-[#0066ff]">04</div>
+              <h3 className="text-lg font-bold text-white">Testing, Rollout and Support</h3>
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Structured QA, data migration, and production cutover.{' '}
+                <strong className="text-white">Artifacts:</strong> Testing report, migration plan, repo
+                access, and deployment runbook.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. COST & TIMELINE FACTORS */}
+      <section className="py-16 sm:py-24 bg-[#f8fafc]">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10 space-y-3">
+            <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
+              COMMERCIAL CLARITY
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              How Much Does Custom Software Development Cost in India?
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Accurate pricing depends on your functional scope, integrations, and security requirements. We
+              provide a written quotation after technical scoping, clearly separating one-time build effort
+              from recurring cloud hosting, third-party API usage, taxes, and optional maintenance retainers.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-2.5">
+              <h3 className="text-lg font-bold text-slate-900">
+                Project Scope, Integrations and Complexity
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                User role count, custom approval logic, legacy data cleanup, payment or ERP integrations, and
+                compliance/audit logging are the primary drivers of engineering hours.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-2.5">
+              <h3 className="text-lg font-bold text-slate-900">
+                Typical Project Phases and Timelines
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Projects are phased into Discovery &amp; Prototype, Core Build Sprints, QA &amp; UAT, and
+                Production Rollout. Phased delivery lets teams launch high-priority workflows first.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-2.5">
+              <h3 className="text-lg font-bold text-slate-900">
+                Fixed-Scope vs Dedicated Team Engagement
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Choose Fixed-Scope milestones when requirements are locked via SRS, or a Dedicated Team model
+                when product priorities evolve sprint by sprint.
+              </p>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
+            <table className="w-full text-left border-collapse bg-white text-sm">
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th className="py-3.5 px-5 font-bold">Project type</th>
+                  <th className="py-3.5 px-5 font-bold">Scope example</th>
+                  <th className="py-3.5 px-5 font-bold">Main cost/timeline drivers</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {COST_SCOPE_ROWS.map((row) => (
+                  <tr key={row.projectType} className="hover:bg-slate-50/70">
+                    <td className="py-3.5 px-5 font-semibold text-slate-900">{row.projectType}</td>
+                    <td className="py-3.5 px-5 text-slate-700">{row.scopeExample}</td>
+                    <td className="py-3.5 px-5 text-slate-600">{row.drivers}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. WHY CHOOSE ASTHASOFT + TECH STACK */}
+      <section className="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div>
+            <div className="max-w-3xl mb-10 space-y-3">
+              <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
+                PARTNER FIT &amp; OWNERSHIP
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Why Choose Asthasoft as Your Software Development Partner?
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="rounded-2xl bg-[#f8fafc] border border-slate-200 p-7 space-y-3 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center">
+                    <Layers className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Real Projects and Measurable Outcomes
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Review our shipped software systems—including JSD Car Rental &amp; Fleet Operations ERP,
+                    AsthaSMS messaging infrastructure, and AsthaPay payment workflows—with real interface
+                    screenshots and architecture notes.
+                  </p>
+                </div>
+                <div className="pt-2">
+                  <a
+                    href="/our-work"
+                    onClick={(e) => handleRouteClick(e, '/our-work')}
+                    className="text-xs font-bold text-[#0066ff] hover:underline inline-flex items-center gap-1"
                   >
-                    <span>{cat.name}</span>
-                    <span
-                      className={`text-xs px-2 py-0.5 rounded-full ${
+                    <span>View Our Work &amp; Case Studies</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-[#f8fafc] border border-slate-200 p-7 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center">
+                  <Lock className="w-5 h-5" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900">
+                  Source Code Ownership and Data Security
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Engagements start with mutual NDA protection. We design around role-based access control
+                  (RBAC), encrypted transport, automated backups, and explicit source-code, repository, and
+                  credential handover terms in your agreement.
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-[#f8fafc] border border-slate-200 p-7 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center">
+                  <Users className="w-5 h-5" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900">
+                  India-Based Collaboration and Post-Launch Support
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Work directly with our India-based engineers with overlapping hours for Indian, Middle
+                  East, UK, and US teams. Post-launch terms cover stabilization, monitoring, and scoped
+                  enhancement retainers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Interactive Technology Stack Explorer (subsection without competing H2) */}
+          <div className="pt-8 border-t border-slate-200">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase mb-1">
+                  SUPPORTED TECHNOLOGY STACK
+                </div>
+                <p className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Modern Frameworks, Databases &amp; Cloud Platforms
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenScopingModal('Tech Stack Section')}
+                className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer self-start md:self-auto"
+              >
+                Consult our Tech Lead →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-4 bg-[#f8fafc] rounded-2xl p-4 border border-slate-200 space-y-1.5">
+                {TECH_STACK_CATEGORIES.map((cat) => {
+                  const isActive = selectedTechCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedTechCategory(cat.id)}
+                      className={`w-full text-left px-4 py-3 rounded-xl font-semibold text-sm transition-all flex items-center justify-between cursor-pointer ${
                         isActive
-                          ? 'bg-white/20 text-white'
-                          : 'bg-slate-100 text-slate-500'
+                          ? 'bg-[#0066ff] text-white shadow-sm'
+                          : 'text-slate-700 hover:bg-slate-200/60'
                       }`}
                     >
-                      {TECH_ITEMS.filter((i) => i.category === cat.id).length}
-                    </span>
-                  </button>
-                );
-              })}
-
-              <div className="pt-4 mt-2 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => onOpenScopingModal('Tech Stack Section')}
-                  className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider text-center transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <span>Consult our Tech Lead</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                      <span>{cat.name}</span>
+                      <span
+                        className={`text-xs px-2 py-0.5 rounded-full ${
+                          isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'
+                        }`}
+                      >
+                        {TECH_ITEMS.filter((i) => i.category === cat.id).length}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
 
-            {/* Right Column: Grid of Tech Cards */}
-            <div className="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs min-h-[420px]">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                <AnimatePresence mode="popLayout">
-                  {filteredTechItems.map((tech) => (
-                    <motion.div
-                      key={tech.name}
-                      layout
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.2 }}
-                      className="p-4 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-white hover:border-blue-200 hover:shadow-xs transition-all flex flex-col items-center text-center group cursor-default"
-                    >
-                      <div className="w-12 h-12 rounded-xl bg-white shadow-xs border border-slate-100 flex items-center justify-center p-2 mb-2.5 group-hover:scale-110 transition-transform">
-                        <TechLogo name={tech.name} className="w-full h-full object-contain" />
-                      </div>
-                      <div className="text-sm font-bold text-slate-900 group-hover:text-[#0066ff] transition-colors">
-                        {tech.name}
-                      </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">
-                        {tech.tag}
-                      </div>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
+              <div className="lg:col-span-8 bg-[#f8fafc] rounded-2xl p-6 sm:p-8 border border-slate-200 min-h-[360px]">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                  <AnimatePresence mode="popLayout">
+                    {filteredTechItems.map((tech) => (
+                      <motion.div
+                        key={tech.name}
+                        layout
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.95 }}
+                        transition={{ duration: 0.2 }}
+                        className="p-4 rounded-xl border border-slate-200/80 bg-white hover:border-blue-200 hover:shadow-xs transition-all flex flex-col items-center text-center"
+                      >
+                        <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-2 mb-2.5">
+                          <TechLogo name={tech.name} className="w-full h-full object-contain" />
+                        </div>
+                        <div className="text-sm font-bold text-slate-900">{tech.name}</div>
+                        <div className="text-[11px] text-slate-500 mt-0.5">{tech.tag}</div>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------- */}
-      {/* 7. INDUSTRIES WE SERVE SECTION */}
-      {/* ------------------------------------------------------------- */}
-      <section className="py-16 sm:py-24 bg-white">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
-            <div className="lg:col-span-7 space-y-3">
-              <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
-                DOMAIN EXPERTISE
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Empowering A Wide Array of Business Industries With Custom Software Development Services
-              </h2>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                From HIPAA-compliant healthcare portals to high-frequency fintech engines, our domain-specialized
-                engineering pods build compliant software tailored to rigorous regulatory standards.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Industry 1 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              whileHover={{ y: -6 }}
-              className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0c1222] to-[#131b2e] p-7 text-white border border-slate-800 shadow-md group hover:border-[#0066ff]/60 transition-all flex flex-col justify-between min-h-[260px]"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 border border-blue-500/20">
-                  <CreditCard className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Fintech & Banking
-                </h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                  PCI-DSS compliant payment gateways, algorithmic fraud detection, digital wallets, and automated ledger systems built for microsecond latency.
-                </p>
-              </div>
-              <div className="pt-4 text-xs font-semibold text-blue-400 flex items-center gap-1">
-                <span>View Fintech solutions</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-
-            {/* Industry 2 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              whileHover={{ y: -6 }}
-              className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0c1222] to-[#131b2e] p-7 text-white border border-slate-800 shadow-md group hover:border-[#0066ff]/60 transition-all flex flex-col justify-between min-h-[260px]"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 border border-blue-500/20">
-                  <Stethoscope className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Healthcare & Telehealth
-                </h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                  HIPAA/HITECH compliant EHR/EMR platforms, remote patient monitoring portals, smart appointment scheduling, and telemedicine infrastructure.
-                </p>
-              </div>
-              <div className="pt-4 text-xs font-semibold text-blue-400 flex items-center gap-1">
-                <span>View Healthcare solutions</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-
-            {/* Industry 3 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.16 }}
-              whileHover={{ y: -6 }}
-              className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0c1222] to-[#131b2e] p-7 text-white border border-slate-800 shadow-md group hover:border-[#0066ff]/60 transition-all flex flex-col justify-between min-h-[260px]"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 border border-blue-500/20">
-                  <Truck className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Supply Chain & Logistics
-                </h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                  Real-time IoT fleet tracking, automated warehouse dispatch, dynamic routing algorithms, and end-to-end shipment traceability systems.
-                </p>
-              </div>
-              <div className="pt-4 text-xs font-semibold text-blue-400 flex items-center gap-1">
-                <span>View Logistics solutions</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-
-            {/* Industry 4 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.24 }}
-              whileHover={{ y: -6 }}
-              className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0c1222] to-[#131b2e] p-7 text-white border border-slate-800 shadow-md group hover:border-[#0066ff]/60 transition-all flex flex-col justify-between min-h-[260px]"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 border border-blue-500/20">
-                  <ShoppingCart className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Retail & E-Commerce
-                </h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                  High-throughput headless storefronts, multi-warehouse inventory synchronization, personalized AI recommendation engines, and seamless checkout.
-                </p>
-              </div>
-              <div className="pt-4 text-xs font-semibold text-blue-400 flex items-center gap-1">
-                <span>View Retail solutions</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-
-            {/* Industry 5 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.32 }}
-              whileHover={{ y: -6 }}
-              className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0c1222] to-[#131b2e] p-7 text-white border border-slate-800 shadow-md group hover:border-[#0066ff]/60 transition-all flex flex-col justify-between min-h-[260px]"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 border border-blue-500/20">
-                  <Building2 className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Real Estate & PropTech
-                </h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                  Smart building IoT telemetry, automated digital lease management, tenant communication portals, and algorithmic property valuation engines.
-                </p>
-              </div>
-              <div className="pt-4 text-xs font-semibold text-blue-400 flex items-center gap-1">
-                <span>View PropTech solutions</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-
-            {/* Industry 6 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.4 }}
-              whileHover={{ y: -6 }}
-              className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0c1222] to-[#131b2e] p-7 text-white border border-slate-800 shadow-md group hover:border-[#0066ff]/60 transition-all flex flex-col justify-between min-h-[260px]"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 border border-blue-500/20">
-                  <GraduationCap className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  EdTech & Learning
-                </h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                  SCORM-compliant LMS architectures, interactive digital classrooms, automated AI assessment grading, and personalized student mastery paths.
-                </p>
-              </div>
-              <div className="pt-4 text-xs font-semibold text-blue-400 flex items-center gap-1">
-                <span>View EdTech solutions</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 8. FULL-WIDTH HYPERAUTOMATION CTA BANNER */}
-      {/* ------------------------------------------------------------- */}
-      <section className="py-20 bg-gradient-to-r from-[#003db3] via-[#0052cc] to-[#0066ff] text-white relative overflow-hidden">
-        <motion.div
-          whileInView={{ opacity: 1, scale: 1 }}
-          initial={{ opacity: 0, scale: 0.96 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6"
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-            Let's Start Your Journey Towards <br />
-            <span className="italic font-serif font-light text-blue-100">
-              A Hyperautomated Digital Transformation
-            </span>
-          </h2>
-          <p className="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Connect with our Principal Software Architects to scope your project, evaluate feasibility,
-            and receive a detailed technical roadmap within 24 hours.
-          </p>
-          <div className="pt-3">
-            <button
-              type="button"
-              onClick={() => onOpenScopingModal('Custom Software CTA Banner')}
-              className="px-9 py-4 rounded-full bg-white hover:bg-slate-100 text-[#0066ff] font-bold text-base shadow-xl hover:shadow-2xl transition-all cursor-pointer inline-flex items-center gap-2.5 active:scale-98"
-            >
-              <span>Book A Discovery Call</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 9. GLOBAL PRESENCE & ENGAGEMENT MODELS */}
-      {/* ------------------------------------------------------------- */}
+      {/* 9. FREQUENTLY ASKED QUESTIONS */}
       <section className="py-16 sm:py-24 bg-[#f8fafc]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
-              ENGAGEMENT MODELS
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Custom Software Development Company India
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Transparent, flexible collaboration models engineered to match your organizational velocity and budget predictability.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* Model 1 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:border-blue-300 hover:shadow-lg transition-all flex flex-col justify-between"
-            >
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0066ff] text-xs font-bold">
-                  <Users className="w-3.5 h-3.5" />
-                  <span>DEDICATED TEAM</span>
-                </div>
-                <h3 className="text-2xl font-bold text-slate-900">
-                  Dedicated Development Pod
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Full-time dedicated senior software engineers, solution architects, and QA specialists integrated seamlessly into your internal sprint cycles and toolchains.
-                </p>
-                <div className="space-y-2.5 pt-2 border-t border-slate-100">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>Direct Slack, Jira, and GitHub repository access</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>Flexible monthly billing with zero overhead</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>Scale pod capacity up or down with 2-week notice</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-6 mt-4 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => onOpenScopingModal('Dedicated Pod Model')}
-                  className="w-full py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0066ff] font-bold text-sm transition-all cursor-pointer text-center"
-                >
-                  Hire Dedicated Pod →
-                </button>
-              </div>
-            </motion.div>
-
-            {/* Model 2 */}
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 24 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:border-blue-300 hover:shadow-lg transition-all flex flex-col justify-between"
-            >
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>FIXED PRICE</span>
-                </div>
-                <h3 className="text-2xl font-bold text-slate-900">
-                  Milestone-Based Fixed Price
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Guaranteed delivery timelines and fixed budgets for clearly specified projects. You approve deliverables at every milestone before releasing payment.
-                </p>
-                <div className="space-y-2.5 pt-2 border-t border-slate-100">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>Rigorous SRS and scope lock to avoid cost creep</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>Strict milestone sign-offs & SLA guarantees</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>90-day post-launch warranty included</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-6 mt-4 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => onOpenScopingModal('Fixed Price Model')}
-                  className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all cursor-pointer text-center"
-                >
-                  Get Fixed Price Estimate →
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 10. FREQUENTLY ASKED QUESTIONS (FAQ) */}
-      {/* ------------------------------------------------------------- */}
-      <section className="py-16 sm:py-24 bg-white border-t border-slate-200">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left Column: Heading & Contact note */}
             <div className="lg:col-span-4 space-y-4">
               <div className="w-10 h-1.5 bg-[#0066ff] rounded-full" />
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Frequently Asked Questions
+                Frequently Asked Questions About Custom Software Development
               </h2>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Everything you need to know about our custom software engineering practices, security guarantees, and engagement processes.
+                Direct answers on integrations, source-code ownership, project timelines, and post-launch
+                support.
               </p>
-              <div className="p-5 rounded-2xl bg-blue-50/60 border border-blue-100 mt-6">
+              <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-100 mt-6">
                 <div className="text-sm font-bold text-slate-900 mb-1">
                   Have a specific technical question?
                 </div>
                 <p className="text-xs text-slate-600 mb-3">
-                  Our Principal Architects are available for direct technical scoping discussions.
+                  Discuss your workflows and integration requirements directly with our engineering team.
                 </p>
                 <button
                   type="button"
                   onClick={() => onOpenCallModal('FAQ Consultation')}
                   className="text-xs font-bold text-[#0066ff] flex items-center gap-1.5 hover:underline cursor-pointer"
                 >
-                  <span>Request Architect Callback</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <PhoneCall className="w-3.5 h-3.5" />
+                  <span>Schedule a Discovery Call</span>
                 </button>
               </div>
             </div>
 
-            {/* Right Column: Accordion Items */}
             <div className="lg:col-span-8 space-y-3">
-              {[
-                {
-                  q: 'What is custom software development and why do I need it?',
-                  a: 'Custom software development is the process of conceptualizing, designing, engineering, and deploying bespoke software tailored specifically to your organization’s operational workflows, business rules, and security policies. Unlike off-the-shelf software with recurring license fees and rigid limitations, custom software gives you 100% intellectual property ownership, zero vendor lock-in, and infinite scalability.',
-                },
-                {
-                  q: 'How do you ensure data security and intellectual property protection?',
-                  a: 'We sign mutual Non-Disclosure Agreements (NDAs) before reviewing any confidential requirements. We strictly adhere to ISO 27001 security standards, SOC 2 compliance, and end-to-end data encryption (AES-256 in transit and at rest). Upon project completion, all intellectual property, source code, repositories, and documentation are transferred 100% to you.',
-                },
-                {
-                  q: 'What development methodologies do you follow?',
-                  a: 'We follow an agile Scrum framework with two-week iterative delivery sprints. Every sprint concludes with working demo releases, velocity burndown reports, and backlog refinement. You have direct visibility into our progress via shared Jira dashboards, daily Slack standups, and Git version control.',
-                },
-                {
-                  q: 'What is the typical cost and timeline for a custom software project?',
-                  a: 'Timelines typically range from 6 to 12 weeks for a production-ready Minimum Viable Product (MVP) and 3 to 6+ months for comprehensive enterprise platforms. Cost depends on architectural complexity, third-party integrations, and team pod size. We offer both transparent Fixed-Price milestone contracts and monthly Dedicated Team models.',
-                },
-                {
-                  q: 'Do you provide post-launch maintenance and support?',
-                  a: 'Yes. Every project includes a complimentary 90-day warranty and hypercare period post-launch to address any edge cases. Following this period, we provide proactive Service Level Agreement (SLA) maintenance tiers covering 24/7 monitoring, security patches, cloud cost optimization, and feature enhancements.',
-                },
-                {
-                  q: 'How do we get started with your engineering team?',
-                  a: 'Simply click "Let\'s Discuss Your Project" or schedule a rapid discovery call. Our solution architects will conduct an initial 30-minute technical discovery, analyze your requirements, and deliver a comprehensive scoping brief, architectural roadmap, and cost estimate within 24 to 48 hours.',
-                },
-              ].map((faq, index) => {
+              {FAQS.map((faq, index) => {
                 const isOpen = openFaqIndex === index;
                 return (
                   <div
-                    key={index}
-                    className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-xs transition-all"
+                    key={faq.q}
+                    className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-xs"
                   >
-                    <button
-                      type="button"
-                      onClick={() => toggleFaq(index)}
-                      className="w-full text-left p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/60 transition-colors"
-                    >
-                      <span className="font-bold text-slate-900 text-sm sm:text-base">
-                        {faq.q}
-                      </span>
-                      <div
-                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-transform ${
-                          isOpen ? 'bg-[#0066ff] text-white rotate-180' : 'bg-slate-100 text-slate-500'
-                        }`}
+                    <h3 className="m-0">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleFaq(index)}
+                        className="w-full text-left p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/60 transition-colors"
                       >
-                        <ChevronDown className="w-4 h-4" />
-                      </div>
-                    </button>
-
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="overflow-hidden"
+                        <span className="font-bold text-slate-900 text-sm sm:text-base">{faq.q}</span>
+                        <div
+                          className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-transform ${
+                            isOpen ? 'bg-[#0066ff] text-white rotate-180' : 'bg-slate-100 text-slate-500'
+                          }`}
                         >
-                          <div className="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
-                            {faq.a}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                          <ChevronDown className="w-4 h-4" />
+                        </div>
+                      </button>
+                    </h3>
+
+                    {isOpen && (
+                      <div className="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
+                        {faq.a}
+                      </div>
+                    )}
                   </div>
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. FINAL CTA SECTION */}
+      <section className="py-20 bg-gradient-to-r from-[#003db3] via-[#0052cc] to-[#0066ff] text-white">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+            Discuss Your Custom Software Project
+          </h2>
+          <p className="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Our discovery call covers your target users, priority workflows, system integrations, security
+            needs, and timeline constraints—followed by a structured scope brief and written quotation.
+          </p>
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => onOpenScopingModal('Custom Software Bottom CTA')}
+              className="px-9 py-4 rounded-full bg-white hover:bg-slate-100 text-[#0066ff] font-bold text-base shadow-xl transition-all cursor-pointer inline-flex items-center gap-2.5"
+            >
+              <span>Request a Project Scope &amp; Estimate</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <a
+              href="/contact"
+              onClick={(e) => handleRouteClick(e, '/contact')}
+              className="px-8 py-4 rounded-full border border-white/40 hover:bg-white/10 text-white font-semibold text-base transition-all inline-flex items-center gap-2"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              <span>Contact Our Team</span>
+            </a>
           </div>
         </div>
       </section>
