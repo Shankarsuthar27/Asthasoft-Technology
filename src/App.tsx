@@ -15,6 +15,7 @@ import { SubBrandsShowcase } from './components/sections/SubBrandsShowcase';
 import { ServicesDirectorySection } from './components/sections/ServicesDirectorySection';
 import { Footer } from './components/sections/Footer';
 import { CustomSoftwareDevelopmentPage } from './pages/CustomSoftwareDevelopmentPage';
+import { WebsiteDevelopmentPage } from './pages/WebsiteDevelopmentPage';
 import { MobileAppDevelopmentPage } from './pages/MobileAppDevelopmentPage';
 import { HotelPmsSoftwareDevelopmentPage } from './pages/HotelPmsSoftwareDevelopmentPage';
 import { CarRentalSoftwareDevelopmentPage } from './pages/CarRentalSoftwareDevelopmentPage';
@@ -78,6 +79,7 @@ export function App({ initialPath }: { initialPath?: string } = {}) {
   };
 
   const isCustomSoftwarePage = currentPath === '/custom-software-development';
+  const isWebsiteDevPage = currentPath === '/website-development';
   const isMobileAppPage = currentPath === '/mobile-app-development-company';
   const isHotelPmsPage = currentPath === '/hotel-pms-software-development';
   const isCarRentalPage = currentPath === '/car-rental-software-development';
@@ -145,6 +147,11 @@ export function App({ initialPath }: { initialPath?: string } = {}) {
           ) : isCustomSoftwarePage ? (
             <CustomSoftwareDevelopmentPage
               onOpenScopingModal={handleOpenScopingModal}
+            />
+          ) : isWebsiteDevPage ? (
+            <WebsiteDevelopmentPage
+              onOpenScopingModal={handleOpenScopingModal}
+              onOpenCallModal={handleOpenCallModal}
             />
           ) : isHotelPmsPage ? (
             <HotelPmsSoftwareDevelopmentPage

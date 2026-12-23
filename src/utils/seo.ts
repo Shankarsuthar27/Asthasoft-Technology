@@ -13,6 +13,7 @@ export const SITE_URL = 'https://www.asthasoftindia.com';
 export const PRERENDER_ROUTES = [
   '/',
   '/custom-software-development',
+  '/website-development',
   '/mobile-app-development-company',
   '/hotel-pms-software-development',
   '/car-rental-software-development',
@@ -137,6 +138,34 @@ export function getSeoConfig(rawPath: string): SeoConfig {
           },
         ],
         'Mobile App Development'
+      ),
+    };
+  }
+
+  if (currentPath === '/website-development') {
+    const description =
+      'Professional website development and custom website design built for speed, SEO, and conversions. Get a modern, mobile-ready site tailored to your business.';
+    return {
+      title: 'Website Development & Website Design Services | Asthasoft',
+      description,
+      path: '/website-development',
+      schema: buildServiceSchema(
+        'Website Development & Website Design Services',
+        description,
+        '/website-development',
+        [
+          {
+            question: 'What is included in your website development and website design services?',
+            answer:
+              'Our web development services cover discovery, wireframing, custom website design, responsive frontend engineering, backend or CMS integration, technical SEO setup, QA testing, and production deployment.',
+          },
+          {
+            question: 'How do you make sure the website is SEO-friendly from day one?',
+            answer:
+              'We use semantic headings, unique route-level title tags and meta descriptions, canonical links, clean URLs, structured data, and static prerendering or SSR so search engines can read the full page.',
+          },
+        ],
+        'Website Development & Design'
       ),
     };
   }

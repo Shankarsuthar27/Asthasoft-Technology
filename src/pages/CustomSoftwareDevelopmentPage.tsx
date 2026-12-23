@@ -10,6 +10,7 @@ import {
   CreditCard,
   Factory,
   FileCheck2,
+  Globe,
   Layers,
   Lock,
   PhoneCall,
@@ -506,6 +507,116 @@ export const CustomSoftwareDevelopmentPage: React.FC<CustomSoftwareDevelopmentPa
               against those rules.
             </p>
           </figure>
+        </div>
+      </section>
+
+      {/* 4B. WEBSITE DEVELOPMENT & WEB DESIGN */}
+      <section id="website-development" className="py-16 sm:py-24 bg-[#eef4ff]/60 border-t border-slate-200/70">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="text-xs font-bold tracking-wider text-[#0066ff] uppercase">
+                WEBSITE DEVELOPMENT &amp; DESIGN
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Custom Website Development &amp; Website Design
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Alongside backend software, our web development services deliver responsive web design and
+                full-stack web development tailored for speed, search visibility, and conversions.{' '}
+                <a
+                  href="/website-development"
+                  className="text-blue-700 font-semibold underline"
+                >
+                  Explore website development services
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs space-y-3">
+              <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center">
+                <Globe className="w-5 h-5" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">
+                Responsive Website Design Built to Convert
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Custom website design and modern website redesign services built around clear user journeys,
+                mobile-ready layouts, and accessible lead-capture forms for business website design.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs space-y-3">
+              <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center">
+                <Code2 className="w-5 h-5" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">
+                Full-Stack Website Development for Speed &amp; Scale
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Full-stack web development and custom web application development connecting your site to
+                CRMs, payment gateways, customer portals, and booking workflows.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs space-y-3">
+              <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">
+                SEO-Ready Architecture from Day One
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Every SEO-friendly website ships with semantic HTML, prerendered or server-rendered pages,
+                route-specific metadata, clean URLs, and structured data.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs space-y-3">
+              <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#0066ff] flex items-center justify-center">
+                <Layers className="w-5 h-5" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">
+                Industries &amp; Custom Web Solutions We Build
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                From affordable website design and development for SMEs to custom business website
+                development and e-commerce website development across India and global markets.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-white border border-slate-200 p-6 shadow-xs">
+            <div>
+              <div className="text-base font-bold text-slate-900">
+                Need a custom website or web portal tied to your backend?
+              </div>
+              <p className="text-sm text-slate-600 mt-0.5">
+                Share your pages, integrations, and CMS needs to get a phased scope and estimate.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <a
+                href="/website-development"
+                className="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-sm inline-flex items-center justify-center transition-all"
+              >
+                View Website Services
+              </a>
+              <button
+                type="button"
+                onClick={() => onOpenScopingModal('Website Development Section')}
+                className="px-6 py-3 rounded-xl bg-[#0066ff] hover:bg-[#0052cc] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <span>Request a Website Scope</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
